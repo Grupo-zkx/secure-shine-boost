@@ -113,9 +113,9 @@ const AboutSection = () => (
           </h3>
           <div className="text-base text-left text-[#5a666c] space-y-4 leading-relaxed mx-auto">
             <p>
-              A Zkx nasceu da união entre a experiência empresarial com um dos
-              fundadores da antiga Transvip. A percepção de uma lacuna no setor de transporte
-              de valores no Rio de Janeiro motivou a criação de uma empresa com
+              A ZKX nasceu da união entre experiência empresarial e conhecimento
+              do setor de transporte de valores. A percepção de uma lacuna no
+              mercado do Rio de Janeiro motivou a criação de uma empresa com
               alto padrão de eficiência, confiabilidade e segurança.
             </p>
             <p>
