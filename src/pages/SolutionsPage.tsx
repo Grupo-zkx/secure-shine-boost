@@ -80,7 +80,7 @@ const SolutionPage = () => {
                       <li
                         key={feature}
                         className="flex items-center text-sm text-[#46515d]"
-                        style={{ textTransform: "capitalize" }}
+                        
                       >
                         <Shield className="w-4 h-4 mr-1 text-[#237E45]" />
                         {feature}
@@ -118,8 +118,8 @@ const SolutionPage = () => {
             </h2>
             <p className="text-lg text-white/90 max-w-2xl mx-auto mb-5">
               Desenvolvemos projetos sob medida, adequados à realidade de cada
-              parceiro, com foco em redução de custos, eficiência operacional e
-              segurança total.
+              parceiro, com foco em eficiência operacional, pontualidade e segurança
+              no transporte de valores.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
