@@ -55,9 +55,9 @@ export default function GrandesOperacoesSection() {
       <div className="container mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-11 md:mb-14">
           <div className="max-w-[760px]">
-            <span className="text-[#00723B] text-xs font-bold tracking-[.2em] uppercase">Presença no Rio de Janeiro</span>
+            <span className="text-[#1C5F1F] text-xs font-bold tracking-[.2em] uppercase">Presença no Rio de Janeiro</span>
             <h2 className="text-[#0d253d] text-3xl md:text-5xl font-black uppercase leading-tight mt-3">
-              Grandes operações.<br /><span className="text-[#00723B]">A mesma confiança.</span>
+              Grandes operações.<br /><span className="text-[#1C5F1F]">A mesma confiança.</span>
             </h2>
             <p className="text-[#54636d] text-base md:text-lg leading-relaxed mt-5 max-w-[700px]">
               De casas lotéricas a redes comerciais e sistemas de mobilidade urbana,
@@ -65,7 +65,7 @@ export default function GrandesOperacoesSection() {
             </p>
           </div>
           <div className="lg:text-right">
-            <span className="block text-4xl md:text-5xl font-black text-[#00723B]">+1.000</span>
+            <span className="block text-4xl md:text-5xl font-black text-[#1C5F1F]">+1.000</span>
             <span className="text-[#54636d] uppercase text-xs tracking-widest font-bold">Clientes atendidos</span>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function GrandesOperacoesSection() {
                   onError={(event) => { if (!event.currentTarget.src.endsWith(item.fallback)) event.currentTarget.src = item.fallback }}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.045]"
                 />
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#00723B]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#1C5F1F]" />
                 <span className="absolute top-4 left-4 rounded-sm text-[10px] tracking-[.16em] text-white font-bold bg-[#0d253d]/85 px-3 py-2">
                   {item.category}
                 </span>
@@ -95,7 +95,7 @@ export default function GrandesOperacoesSection() {
         </div>
 
         <div className="mt-11 flex justify-center">
-          <a href="/proposta" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#00723B] hover:bg-[#00592D] text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
+          <a href="/proposta" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1C5F1F] hover:bg-[#164C19] text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
             Solicitar proposta <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
