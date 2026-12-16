@@ -5,7 +5,6 @@ import HeroSection from "@/components/HeroSection"
 import AboutSection from "@/components/AboutSection"
 import LotericasSection from "@/components/LotericasSection"
 import GrandesOperacoesSection from "@/components/GrandesOperacoesSection"
-import ClientsCarousel from "@/components/ClientsCarouselSection"
 import ContactSection from "@/components/ContactSection"
 
 const Index = () => {
@@ -27,10 +26,9 @@ const Index = () => {
     <div className="min-h-screen bg-white">
       <main className="w-full flex flex-col">
         <HeroSection />
-        <AboutSection />
         <LotericasSection />
         <GrandesOperacoesSection />
-        <ClientsCarousel />
+        <AboutSection />
         <ContactSection />
       </main>
     </div>
