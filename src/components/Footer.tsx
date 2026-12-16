@@ -1,7 +1,7 @@
 import { Phone, Mail, MapPin, ArrowUp } from "lucide-react"
 import { Link } from "react-router-dom"
 
-const VERDE = "#237E45"
+const VERDE = "#00723B"
 const PRATA = "#BFC8CC"
 
 const contactInfo = [
@@ -65,7 +65,7 @@ function scrollToTop() {
 }
 
 const Footer = () => (
-  <footer className="bg-[#237E45] border-t-0">
+  <footer className="bg-[#00723B] border-t-0">
     <div className="container mx-auto px-4">
       <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 py-9">
         {/* Logo e contato */}
