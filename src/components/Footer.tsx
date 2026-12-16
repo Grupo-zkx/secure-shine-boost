@@ -19,7 +19,7 @@ const contactInfo = [
     icon: MapPin,
     label: "Endereço",
     value:
-      "Rua Darke de Mattos, 28 - Higienópolis - Rio de Janeiro - RJ, CEP: 21051-470",
+      "Rua Darke de Matos, 28 - Higienópolis - Rio de Janeiro - RJ, CEP: 21051-470",
   },
 ]
 
@@ -160,14 +160,9 @@ const Footer = () => (
 
       {/* Bottom bar instituicional */}
       <div className="border-t border-white/10 py-3 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-white/85">
-        <div>© 2024 Grupo ZKX. Todos os direitos reservados.</div>
+        <div>© {new Date().getFullYear()} Grupo ZKX. Todos os direitos reservados.</div>
         <div className="flex items-center gap-4">
-          <a href="#" className="hover:text-[#BFC8CC] transition font-semibold">
-            Política de Privacidade
-          </a>
-          <a href="#" className="hover:text-[#BFC8CC] transition font-semibold">
-            Termos de Uso
-          </a>
+          <a href="mailto:contato@grupozkx.com.br?subject=Privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados" className="hover:text-[#BFC8CC] transition font-semibold">Contato sobre privacidade</a>
           <button
             onClick={scrollToTop}
             className="w-8 h-8 bg-white/20 hover:bg-white/40 rounded-md flex items-center justify-center transition ml-1"
