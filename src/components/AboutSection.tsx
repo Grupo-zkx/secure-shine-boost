@@ -1,33 +1,37 @@
+import { Handshake, Truck, Lightbulb, ShieldCheck, Award } from "lucide-react"
+
 const VERDE = "#1C5F1F"
 
 const values = [
   {
-    img: "/assets/about-icons/compromisso-cliente.png",
+    icon: Handshake,
+    number: "01",
     title: "Compromisso com o cliente",
-    description:
-      "Atendimento próximo, transparente e focado nas necessidades de cada cliente.",
+    description: "Atendimento próximo, transparente e focado nas necessidades de cada operação.",
   },
   {
-    img: "/assets/about-icons/eficiencia-operacional.png",
+    icon: Truck,
+    number: "02",
     title: "Eficiência operacional",
-    description: "Frota blindada, planejamento de rotas e processos ágeis.",
+    description: "Frota blindada, planejamento de rotas e processos bem definidos.",
   },
   {
-    img: "/assets/about-icons/inovacao-constante.png",
+    icon: Lightbulb,
+    number: "03",
     title: "Inovação constante",
-    description: "Soluções inteligentes para um setor em transformação.",
+    description: "Soluções inteligentes para acompanhar a evolução do setor.",
   },
   {
-    img: "/assets/about-icons/seguranca-total.png",
+    icon: ShieldCheck,
+    number: "04",
     title: "Segurança operacional",
-    description:
-      "Transporte e recolhimento de valores com procedimentos rigorosos.",
+    description: "Recolhimento e transporte de valores com procedimentos rigorosos.",
   },
   {
-    img: "/assets/about-icons/integridade-credibilidade.png",
+    icon: Award,
+    number: "05",
     title: "Integridade e credibilidade",
-    description:
-      "Atuação transparente, respeito aos clientes e compromisso com cada operação.",
+    description: "Respeito aos clientes, transparência e responsabilidade em cada operação.",
   },
 ]
 
@@ -100,43 +104,37 @@ const AboutSection = () => (
         </div>
       </div>
 
-      {/* Nossos Pilares (fora da marca d’água) */}
-      <div className="w-full px-6 md:px-12 lg:px-24 mb-20 text-center">
-        <h3
-          className="text-2xl lg:text-3xl font-bold text-center uppercase mb-10"
-          style={{ color: VERDE }}
-        >
-          Nossos Pilares
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10 mt-6 justify-items-center">
-          {values.map(({ img, title, description }) => (
-            <div
-              key={title}
-              className="flex flex-col items-center text-center px-4 max-w-xs"
-            >
-              <img
-                src={img}
-                width={64}
-                height={64}
-                loading="lazy"
-                className="w-16 h-16 object-contain mb-4"
-                alt=""
-                aria-hidden="true"
-              />
-              <h4
-                className="text-lg font-bold mb-2 uppercase"
-                style={{ color: VERDE }}
+      {/* Pilares: cartões institucionais, cores e ícones padronizados */}
+      <div className="relative -mx-4 px-4 py-16 md:py-20 bg-[#f5f8f5] border-t border-[#e5ece5]">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-11 md:mb-14">
+            <span className="block text-[#1C5F1F] font-bold tracking-[.2em] text-xs uppercase mb-3">Nossos valores</span>
+            <h3 className="text-3xl md:text-4xl font-black text-[#153126] uppercase">
+              Os pilares que nos movem
+            </h3>
+            <div className="w-16 h-1 rounded bg-[#1C5F1F] mx-auto mt-5 mb-5" aria-hidden="true" />
+            <p className="text-[#64746b] leading-relaxed text-base">
+              Princípios que orientam cada coleta, cada parceria e cada compromisso assumido pela ZKX.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+            {values.map(({ icon: Icon, number, title, description }) => (
+              <article
+                key={title}
+                className="relative group bg-white rounded-xl border border-[#dfebdf] shadow-[0_8px_26px_rgba(15,55,33,.045)] hover:shadow-[0_18px_42px_rgba(15,55,33,.10)] hover:-translate-y-1 transition-all duration-300 px-6 py-8 flex flex-col text-left min-h-[265px] overflow-hidden"
               >
-                {title}
-              </h4>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "#3d5a48", fontWeight: 400 }}
-              >
-                {description}
-              </p>
-            </div>
-          ))}
+                <span className="absolute top-5 right-5 text-[#b9cbb9] font-extrabold text-xs tracking-wide">{number}</span>
+                <div className="w-14 h-14 rounded-xl bg-[#e9f1e9] flex items-center justify-center mb-7">
+                  <Icon className="w-7 h-7 text-[#1C5F1F]" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <h4 className="text-[#1C5F1F] text-base font-extrabold uppercase leading-snug mb-3 min-h-[42px]">
+                  {title}
+                </h4>
+                <p className="text-[#586b60] text-sm leading-relaxed">{description}</p>
+                <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1C5F1F] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" aria-hidden="true" />
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </div>
