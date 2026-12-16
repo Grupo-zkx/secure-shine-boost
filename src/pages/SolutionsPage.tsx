@@ -15,7 +15,7 @@ import SolutionBanner from "@/components/SolutionBanner"
 import { Link } from "react-router-dom"
 import { solutions } from "@/data/solutions"
 
-const VERDE = "#00723B"
+const VERDE = "#1C5F1F"
 const PRATA = "#BFC8CC"
 
 const SolutionPage = () => {
@@ -57,7 +57,7 @@ const SolutionPage = () => {
                       />
                     ) : (
                       <Icon
-                        className="w-8 h-8 text-[#00723B]"
+                        className="w-8 h-8 text-[#1C5F1F]"
                         aria-hidden="true"
                       />
                     )}
@@ -82,7 +82,7 @@ const SolutionPage = () => {
                         className="flex items-center text-sm text-[#46515d]"
                         
                       >
-                        <Shield className="w-4 h-4 mr-1 text-[#00723B]" />
+                        <Shield className="w-4 h-4 mr-1 text-[#1C5F1F]" />
                         {feature}
                       </li>
                     ))}
@@ -90,7 +90,7 @@ const SolutionPage = () => {
                   <Button
                     asChild
                     variant="ghost"
-                    className="w-full mt-auto font-bold text-[#00723B] border border-[#00723B] rounded-full py-2 hover:bg-[#00723B]/10 transition"
+                    className="w-full mt-auto font-bold text-[#1C5F1F] border border-[#1C5F1F] rounded-full py-2 hover:bg-[#1C5F1F]/10 transition"
                     style={{ textTransform: "capitalize" }}
                     aria-label={`Saiba mais sobre a solução ${solution.title}`}
                   >
@@ -126,7 +126,7 @@ const SolutionPage = () => {
                 asChild
                 variant="outline"
                 size="lg"
-                className="font-bold bg-white text-[#00723B] px-8 py-3 rounded-full hover:bg-[#BFC8CC]/60 hover:text-[#00723B] border-none"
+                className="font-bold bg-white text-[#1C5F1F] px-8 py-3 rounded-full hover:bg-[#BFC8CC]/60 hover:text-[#1C5F1F] border-none"
                 style={{ textTransform: "capitalize" }}
                 aria-label="Falar com Especialista"
               >
@@ -135,8 +135,8 @@ const SolutionPage = () => {
               {/* <Button
                 variant="outline"
                 size="lg"
-                className="border-[#00723B] text-[#00723B] px-8 py-3 rounded-full transition font-bold
-                hover:bg-[#BFC8CC]/30 hover:text-[#00723B] hover:border-[#00723B]"
+                className="border-[#1C5F1F] text-[#1C5F1F] px-8 py-3 rounded-full transition font-bold
+                hover:bg-[#BFC8CC]/30 hover:text-[#1C5F1F] hover:border-[#1C5F1F]"
                 style={{ borderWidth: 2, textTransform: "capitalize" }}
                 aria-label="Ver Casos de Sucesso"
               >
