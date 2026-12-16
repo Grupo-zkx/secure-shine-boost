@@ -65,7 +65,7 @@ function scrollToTop() {
 }
 
 const Footer = () => (
-  <footer className="bg-[#0e2b35] border-t-4 border-[#1C5F1F]">
+  <footer className="bg-[#1C5F1F] border-t border-white/10">
     <div className="container mx-auto px-5 md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-10 md:gap-14 py-12 md:py-14">
         {/* Logo e contato */}
@@ -142,7 +142,7 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-[#1C5F1F] transition"
+                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition"
               >
                 <svg
                   viewBox="0 0 24 24"
