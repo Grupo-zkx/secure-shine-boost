@@ -9,28 +9,28 @@ const operacoes = [
     title: "Trens do Rio",
     category: "MOBILIDADE URBANA",
     description: "Recolhimento de valores em operações ferroviárias.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tremsupervia.jpg?width=960",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960",
     fallback: "/assets/carroussel/corporativo.jpg",
   },
   {
     title: "BRT",
     category: "MOBILIDADE URBANA",
     description: "Atendimento especializado ao transporte urbano.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/BRT_Terminal_Alvorada_Rio_09_2015_269.JPG?width=960",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960",
     fallback: "/assets/carroussel/corporativo.jpg",
   },
   {
     title: "Metrô",
     category: "MOBILIDADE URBANA",
     description: "Soluções para operações metroviárias.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Esta%C3%A7%C3%A3o_S%C3%A3o_Crist%C3%B3v%C3%A3o_-_Metr%C3%B4_Rio.jpg?width=960",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960",
     fallback: "/assets/carroussel/corporativo.jpg",
   },
   {
     title: "Lojas Americanas",
     category: "GRANDES REDES",
     description: "Transporte de valores para o varejo.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lojas_Americanas1.JPG?width=960",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lojas_Americanas_-_BarraShopping.jpg?width=960",
     fallback: "/assets/carroussel/varejo.jpg",
   },
   {
@@ -105,18 +105,16 @@ export default function GrandesOperacoesSection() {
         </div>
 
         <p className="mt-5 text-[10px] leading-relaxed text-[#78838b]">
-          Créditos de fotografias externas: Trens — Henrique Freire / SuperVia, CC BY 2.0 BR;
-          BRT — Wikimedia Commons (licença indicada na página de origem);
-          Metrô — Wikimedia Commons (licença indicada na página de origem);
-          Lojas Americanas — Junius, domínio público. Fotografias de postos e mercados: acervo visual já utilizado no site ZKX.
+          Fotografias de referência: Wikimedia Commons — cada imagem possui créditos e condições de reutilização em sua página de origem.
+          Fotos de postos e supermercados pertencem ao acervo já utilizado no site da ZKX.
           {" "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Tremsupervia.jpg" target="_blank" rel="noopener noreferrer">Trens</a>
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg" target="_blank" rel="noopener noreferrer">Trens</a>
           {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:BRT_Terminal_Alvorada_Rio_09_2015_269.JPG" target="_blank" rel="noopener noreferrer">BRT</a>
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Rio_01_2013_TransOeste_5824.JPG" target="_blank" rel="noopener noreferrer">BRT</a>
           {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_S%C3%A3o_Crist%C3%B3v%C3%A3o_-_Metr%C3%B4_Rio.jpg" target="_blank" rel="noopener noreferrer">Metrô</a>
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Metro_train_at_an_underground_platform,_Rio_de_Janeiro.jpg" target="_blank" rel="noopener noreferrer">Metrô</a>
           {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lojas_Americanas1.JPG" target="_blank" rel="noopener noreferrer">Americanas</a>
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lojas_Americanas_-_BarraShopping.jpg" target="_blank" rel="noopener noreferrer">Americanas</a>
         </p>
       </div>
     </section>
