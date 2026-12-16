@@ -67,9 +67,9 @@ function scrollToTop() {
 const Footer = () => (
   <footer className="bg-[#1C5F1F] border-t border-white/10">
     <div className="container mx-auto px-5 md:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-10 md:gap-14 py-12 md:py-14">
+      <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-6 md:gap-10 py-6 md:py-8">
         {/* Logo e contato */}
-        <div className="flex flex-col items-start gap-5">
+        <div className="flex flex-col items-start gap-3">
           <div className="flex items-center gap-3">
             {/* Logo SVG/PNG substituindo o Shield */}
             <img
@@ -96,7 +96,7 @@ const Footer = () => (
               </span>
             </div>
           </div>
-          <ul className="text-xs sm:text-sm text-white/75 font-medium space-y-2">
+          <ul className="text-xs text-white/75 font-medium space-y-1">
             {contactInfo.map(({ icon: Icon, value }, idx) => (
               <li key={idx} className="flex items-center gap-2">
                 <Icon className="w-4 h-4 text-white/90" />
@@ -109,11 +109,11 @@ const Footer = () => (
         </div>
 
         {/* Quick links institucionais */}
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-start gap-2">
           <h3 className="font-bold text-[11px] uppercase text-white/55 tracking-[.17em]">
             Navegação
           </h3>
-          <ul className="flex flex-col gap-3">
+          <ul className="flex flex-col gap-1.5">
             {quickLinks.map((link) => (
               <li key={link.label}>
                 <Link
@@ -129,7 +129,7 @@ const Footer = () => (
         </div>
 
         {/* Redes sociais */}
-        <div className="flex flex-col items-start md:items-end gap-4">
+        <div className="flex flex-col items-start md:items-end gap-2">
           <h3 className="font-semibold text-xs uppercase mb-1 text-white/60 tracking-wider">
             Redes Sociais
           </h3>
@@ -142,12 +142,12 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition"
+                className="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition"
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="w-5 h-5"
+                  className="w-4 h-4"
                   aria-hidden="true"
                 >
                   <path d={social.path} />
@@ -159,7 +159,7 @@ const Footer = () => (
       </div>
 
       {/* Bottom bar instituicional */}
-      <div className="border-t border-white/15 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs text-white/65">
+      <div className="border-t border-white/15 py-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs text-white/65">
         <div>© {new Date().getFullYear()} Grupo ZKX. Todos os direitos reservados.</div>
         <div className="flex items-center gap-4">
           <a href="mailto:contato@grupozkx.com.br?subject=Privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados" className="hover:text-[#BFC8CC] transition font-semibold">Contato sobre privacidade</a>
