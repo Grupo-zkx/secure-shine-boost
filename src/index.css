@@ -9,14 +9,14 @@
 @layer base {
   :root {
     /* Cores principais da marca - verde corporativo com bege claro */
-    --primary: 142 76% 36%;            /* Verde corporativo */
+    --primary: 151 100% 22%;            /* Verde corporativo */
     --primary-foreground: 0 0% 100%;   /* Branco */
-    --primary-light: 142 76% 46%;      /* Verde mais claro */
-    --primary-glow: 142 76% 56%;       /* Para efeitos de glow */
+    --primary-light: 151 100% 22%;      /* Verde mais claro */
+    --primary-glow: 151 100% 22%;       /* Para efeitos de glow */
     
     /* Cores secundárias - bege claro */
     --secondary: 40 23% 97%;           /* Bege muito claro */
-    --secondary-foreground: 142 76% 25%; /* Verde escuro */
+    --secondary-foreground: 151 100% 22%; /* Verde escuro */
     
     /* Cores de fundo */
     --background: 0 0% 100%;           /* Branco puro */
@@ -45,18 +45,18 @@
     /* Bordas e inputs */
     --border: 40 23% 88%;              /* Bege mais escuro para bordas */
     --input: 40 23% 88%;
-    --ring: 142 76% 36%;
+    --ring: 151 100% 22%;
     
     /* Gradientes corporativos verde e bege */
-    --gradient-primary: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 46%));
-    --gradient-hero: linear-gradient(135deg, hsl(142 76% 25%) 0%, hsl(142 76% 35%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(151 100% 22%), hsl(151 100% 22%));
+    --gradient-hero: linear-gradient(135deg, hsl(151 100% 22%) 0%, hsl(151 100% 22%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(42 87% 55%), hsl(42 87% 65%));
     --gradient-secondary: linear-gradient(135deg, hsl(40 23% 97%), hsl(40 23% 99%));
     
     /* Sombras elegantes com verde */
-    --shadow-elegant: 0 10px 30px -10px hsl(142 76% 36% / 0.2);
-    --shadow-glow: 0 0 40px hsl(142 76% 46% / 0.15);
-    --shadow-card: 0 4px 20px -4px hsl(142 76% 36% / 0.1);
+    --shadow-elegant: 0 10px 30px -10px hsl(151 100% 22% / 0.2);
+    --shadow-glow: 0 0 40px hsl(151 100% 22% / 0.15);
+    --shadow-card: 0 4px 20px -4px hsl(151 100% 22% / 0.1);
     
     /* Transições suaves */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -92,10 +92,10 @@
     --popover: 142 50% 10%;
     --popover-foreground: 40 23% 98%;
     
-    --primary: 142 76% 56%;
+    --primary: 151 100% 22%;
     --primary-foreground: 142 50% 8%;
-    --primary-light: 142 76% 66%;
-    --primary-glow: 142 76% 76%;
+    --primary-light: 151 100% 22%;
+    --primary-glow: 151 100% 22%;
     
     --secondary: 142 50% 15%;
     --secondary-foreground: 40 23% 98%;
@@ -111,17 +111,17 @@
     
     --border: 142 50% 20%;
     --input: 142 50% 20%;
-    --ring: 142 76% 56%;
+    --ring: 151 100% 22%;
     
     /* Gradientes para modo escuro */
-    --gradient-primary: linear-gradient(135deg, hsl(142 76% 46%), hsl(142 76% 56%));
-    --gradient-hero: linear-gradient(135deg, hsl(142 50% 8%) 0%, hsl(142 76% 25%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(151 100% 22%), hsl(151 100% 22%));
+    --gradient-hero: linear-gradient(135deg, hsl(142 50% 8%) 0%, hsl(151 100% 22%) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(42 87% 55%), hsl(42 87% 65%));
     --gradient-secondary: linear-gradient(135deg, hsl(142 50% 12%), hsl(142 50% 15%));
     
     /* Sombras para modo escuro */
     --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.4);
-    --shadow-glow: 0 0 40px hsl(142 76% 56% / 0.2);
+    --shadow-glow: 0 0 40px hsl(151 100% 22% / 0.2);
     --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
   }
 }
