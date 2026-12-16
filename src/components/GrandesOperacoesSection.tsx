@@ -51,7 +51,7 @@ const operacoes = [
 
 export default function GrandesOperacoesSection() {
   return (
-    <section id="grandes-operacoes" className="bg-[#f8fafb] py-20 md:py-28">
+    <section id="atuacao" className="bg-[#f8fafb] py-20 md:py-28">
       <div className="container mx-auto px-5 md:px-8">
         <div className="flex flex-col lg:flex-row lg:justify-between lg:items-end gap-6 mb-11 md:mb-14">
           <div className="max-w-[760px]">
