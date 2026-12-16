@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom"
 
 import HeroSection from "@/components/HeroSection"
 import AboutSection from "@/components/AboutSection"
+import LotericasSection from "@/components/LotericasSection"
 import ClientsCarousel from "@/components/ClientsCarouselSection"
 import ContactSection from "@/components/ContactSection"
 
@@ -26,6 +27,7 @@ const Index = () => {
       <main className="w-full flex flex-col">
         <HeroSection />
         <AboutSection />
+        <LotericasSection />
         <ClientsCarousel />
         <ContactSection />
       </main>
