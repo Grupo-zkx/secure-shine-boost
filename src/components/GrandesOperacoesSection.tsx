@@ -94,28 +94,11 @@ export default function GrandesOperacoesSection() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col md:flex-row gap-5 justify-between md:items-center border-t border-[#dce5e2] pt-8">
-          <p className="text-[#64717b] text-xs max-w-2xl leading-relaxed">
-            Fotografias ilustrativas dos setores de atuação. A utilização das imagens não representa
-            endosso das empresas ou dos operadores retratados.
-          </p>
-          <a href="/proposta" className="inline-flex items-center gap-2 rounded bg-[#237E45] hover:bg-[#1a6536] text-white px-6 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
+        <div className="mt-11 flex justify-center">
+          <a href="/proposta" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#237E45] hover:bg-[#1a6536] text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
             Solicitar proposta <ArrowUpRight size={17} aria-hidden="true" />
           </a>
         </div>
-
-        <p className="mt-5 text-[10px] leading-relaxed text-[#78838b]">
-          Fotografias de referência: Wikimedia Commons — cada imagem possui créditos e condições de reutilização em sua página de origem.
-          Fotos de postos e supermercados pertencem ao acervo já utilizado no site da ZKX.
-          {" "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg" target="_blank" rel="noopener noreferrer">Trens</a>
-          {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Rio_01_2013_TransOeste_5824.JPG" target="_blank" rel="noopener noreferrer">BRT</a>
-          {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Metro_train_at_an_underground_platform,_Rio_de_Janeiro.jpg" target="_blank" rel="noopener noreferrer">Metrô</a>
-          {" · "}
-          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lojas_Americanas_-_BarraShopping.jpg" target="_blank" rel="noopener noreferrer">Americanas</a>
-        </p>
       </div>
     </section>
   )
