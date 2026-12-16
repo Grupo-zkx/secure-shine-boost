@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from "react"
 import { Menu, X, Phone, Mail, Shield } from "lucide-react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 
-const VERDE = "#237E45"
+const VERDE = "#00723B"
 const PRATA = "#BFC8CC"
 
 const LOGO_COLORIDA = "/assets/logo/logo_zkx_horizontal.png"
@@ -167,7 +167,7 @@ export default function Header() {
         style={{ background: PRATA, color: VERDE, fontWeight: 500 }}
       >
         <div className="flex items-center gap-2 opacity-90">
-          <Shield className="w-4 h-4 text-[#237E45]" />
+          <Shield className="w-4 h-4 text-[#00723B]" />
           Segurança homologada · Polícia Federal
         </div>
         <div className="flex gap-4 items-center font-medium">
@@ -230,7 +230,7 @@ export default function Header() {
                     // removed onBlur to avoid closing when focusing dropdown
                     aria-controls="servicos-dropdown"
                     aria-expanded={openServicos}
-                    className="px-3 py-1 text-[1.19rem] font-semibold rounded transition-all duration-150 text-[#237E45] hover:text-[#154723] hover:bg-[#BFC8CC]/20 flex items-center h-full"
+                    className="px-3 py-1 text-[1.19rem] font-semibold rounded transition-all duration-150 text-[#00723B] hover:text-[#00592D] hover:bg-[#BFC8CC]/20 flex items-center h-full"
                     style={{
                       letterSpacing: ".013em",
                       textTransform: "capitalize",
@@ -262,7 +262,7 @@ export default function Header() {
                     <ul className="py-1">
                       <li>
                         <button
-                          className="w-full text-left block px-4 py-2 text-sm text-[#237E45] hover:bg-[#BFC8CC]/15"
+                          className="w-full text-left block px-4 py-2 text-sm text-[#00723B] hover:bg-[#BFC8CC]/15"
                           onClick={() => {
                             setIsMobileMenuOpen(false)
                             setOpenServicos(false)
@@ -277,7 +277,7 @@ export default function Header() {
                       </li>
                       <li>
                         <button
-                          className="w-full text-left block px-4 py-2 text-sm text-[#237E45] hover:bg-[#BFC8CC]/15"
+                          className="w-full text-left block px-4 py-2 text-sm text-[#00723B] hover:bg-[#BFC8CC]/15"
                           onClick={() => {
                             setIsMobileMenuOpen(false)
                             setOpenServicos(false)
@@ -292,7 +292,7 @@ export default function Header() {
                       </li>
                       <li>
                         <button
-                          className="w-full text-left block px-4 py-2 text-sm text-[#237E45] hover:bg-[#BFC8CC]/15"
+                          className="w-full text-left block px-4 py-2 text-sm text-[#00723B] hover:bg-[#BFC8CC]/15"
                           onClick={() => {
                             setIsMobileMenuOpen(false)
                             setOpenServicos(false)
@@ -315,7 +315,7 @@ export default function Header() {
               <button
                 key={item.label}
                 onClick={() => handleNavItemClick(item)}
-                className="px-3 py-1 text-[1.19rem] font-semibold rounded transition-all duration-150 text-[#237E45] hover:text-[#154723] hover:bg-[#BFC8CC]/20 flex items-center h-full"
+                className="px-3 py-1 text-[1.19rem] font-semibold rounded transition-all duration-150 text-[#00723B] hover:text-[#00592D] hover:bg-[#BFC8CC]/20 flex items-center h-full"
                 style={{ letterSpacing: ".013em", textTransform: "capitalize" }}
               >
                 {item.label}
@@ -330,7 +330,7 @@ export default function Header() {
             href="https://zkx.satmob.com.br"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-1 font-bold rounded-full text-[0.99rem] border border-[#237E45] bg-[#237E45] text-white hover:bg-[#154723] hover:text-[#BFC8CC] transition-all duration-150"
+            className="px-5 py-1 font-bold rounded-full text-[0.99rem] border border-[#00723B] bg-[#00723B] text-white hover:bg-[#00592D] hover:text-[#BFC8CC] transition-all duration-150"
             style={{
               textTransform: "uppercase",
               letterSpacing: ".02em",
@@ -351,7 +351,7 @@ export default function Header() {
               onFocus={openPortaisMenu}
               aria-controls="portais-dropdown"
               aria-haspopup="true"
-              className="px-5 py-1 font-bold rounded-full text-[0.99rem] border border-[#237E45] bg-white text-[#237E45] hover:bg-[#237E45]/10 hover:text-[#154723] transition-all duration-150"
+              className="px-5 py-1 font-bold rounded-full text-[0.99rem] border border-[#00723B] bg-white text-[#00723B] hover:bg-[#00723B]/10 hover:text-[#00592D] transition-all duration-150"
               style={{
                 textTransform: "uppercase",
                 letterSpacing: ".02em",
@@ -384,7 +384,7 @@ export default function Header() {
                 href="https://zkx.satmob.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block px-4 py-2 text-sm text-[#237E45] hover:bg-gray-100"
+                className="block px-4 py-2 text-sm text-[#00723B] hover:bg-gray-100"
                 onClick={() => setOpenPortais(false)}
               >
                 Corporativo
@@ -393,7 +393,7 @@ export default function Header() {
                 href="https://routepro.grupozkx.com.br"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block px-4 py-2 text-sm text-[#237E45] hover:bg-gray-100"
+                className="block px-4 py-2 text-sm text-[#00723B] hover:bg-gray-100"
                 onClick={() => setOpenPortais(false)}
               >
                 Plataforma ZKX
@@ -402,7 +402,7 @@ export default function Header() {
                 href="https://webmail-seguro.com.br/v2/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block px-4 py-2 text-sm text-[#237E45] hover:bg-gray-100"
+                className="block px-4 py-2 text-sm text-[#00723B] hover:bg-gray-100"
                 onClick={() => setOpenPortais(false)}
               >
                 Email
@@ -414,7 +414,7 @@ export default function Header() {
         {/* Mobile hamburger */}
         <div className="md:hidden flex items-center">
           <button
-            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#237E45] text-white z-50"
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-[#00723B] text-white z-50"
             onClick={() => setIsMobileMenuOpen((v) => !v)}
             aria-label={isMobileMenuOpen ? "Fechar menu" : "Abrir menu"}
           >
@@ -429,7 +429,7 @@ export default function Header() {
 
       {/* Mobile Menu (mantive fixed) */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t w-full z-40 bg-white text-[#237E45] border-[#BFC8CC]/40 fixed left-0 top-[72px] h-[calc(100vh-72px)] overflow-y-auto">
+        <div className="md:hidden border-t w-full z-40 bg-white text-[#00723B] border-[#BFC8CC]/40 fixed left-0 top-[72px] h-[calc(100vh-72px)] overflow-y-auto">
           <div className="px-4 py-4 flex flex-col gap-2">
             {FULL_MENU.map((item) => {
               if (item.to === "/") {
@@ -460,7 +460,7 @@ export default function Header() {
                             to: "/#transportes",
                           })
                         }
-                        className="py-2 text-base text-left hover:text-[#154723]"
+                        className="py-2 text-base text-left hover:text-[#00592D]"
                       >
                         Transporte de numerário
                       </button>
@@ -471,7 +471,7 @@ export default function Header() {
                             to: "/#atm",
                           })
                         }
-                        className="py-2 text-base text-left hover:text-[#154723]"
+                        className="py-2 text-base text-left hover:text-[#00592D]"
                       >
                         Abastecimento de ATMs
                       </button>
@@ -482,7 +482,7 @@ export default function Header() {
                             to: "/#joias",
                           })
                         }
-                        className="py-2 text-base text-left hover:text-[#154723]"
+                        className="py-2 text-base text-left hover:text-[#00592D]"
                       >
                         Transporte de Joias e Metais
                       </button>
@@ -505,14 +505,14 @@ export default function Header() {
               href="https://zkx.satmob.com.br"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 mb-2 px-4 py-2 w-full text-center font-bold rounded-full text-base border border-[#237e45] bg-[#237E45]/90 text-white hover:bg-[#154723]/95 hover:text-[#BFC8CC] transition-all"
+              className="mt-3 mb-2 px-4 py-2 w-full text-center font-bold rounded-full text-base border border-[#00723B] bg-[#00723B]/90 text-white hover:bg-[#00592D]/95 hover:text-[#BFC8CC] transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Área Cliente
             </a>
 
             <details className="group mb-2">
-              <summary className="px-4 py-2 rounded-full border border-[#237E45] bg-white text-[#237E45] hover:bg-[#237E45]/10 cursor-pointer text-center list-none text-base">
+              <summary className="px-4 py-2 rounded-full border border-[#00723B] bg-white text-[#00723B] hover:bg-[#00723B]/10 cursor-pointer text-center list-none text-base">
                 Área Restrita
               </summary>
               <div className="flex flex-col mt-2 text-center">
@@ -520,7 +520,7 @@ export default function Header() {
                   href="https://zkx.satmob.com.br"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 text-base text-[#237E45] hover:text-[#154723]"
+                  className="py-2 text-base text-[#00723B] hover:text-[#00592D]"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Corporativo
@@ -529,7 +529,7 @@ export default function Header() {
                   href="https://routepro.grupozkx.com.br"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 text-base text-[#237E45] hover:text-[#154723]"
+                  className="py-2 text-base text-[#00723B] hover:text-[#00592D]"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Plataforma ZKX
@@ -538,7 +538,7 @@ export default function Header() {
                   href="https://webmail-seguro.com.br/v2/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 text-base text-[#237E45] hover:text-[#154723]"
+                  className="py-2 text-base text-[#00723B] hover:text-[#00592D]"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Email
