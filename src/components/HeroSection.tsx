@@ -79,10 +79,10 @@ export default function HeroSection() {
             <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(6,18,40,.73) 0%,rgba(6,18,40,.34) 30%,rgba(6,18,40,.07) 57%,transparent 83%)" }} />
             <div className="relative z-10 container mx-auto px-5 sm:px-8 md:px-12 min-h-[520px] md:min-h-[650px] flex items-start">
               <div className="max-w-[385px] md:max-w-[440px] pt-10 md:pt-14 pb-20">
-                <span className="inline-block text-[#b6e9c6] text-[10px] md:text-[11px] font-bold tracking-[.19em] uppercase mb-3">{slide.eyebrow}</span>
+                <span className="inline-block text-[#d5efe2] text-[10px] md:text-[11px] font-bold tracking-[.19em] uppercase mb-3">{slide.eyebrow}</span>
                 <h1 className="text-white text-xl sm:text-2xl md:text-[28px] font-extrabold uppercase leading-[1.13] tracking-tight" style={{ textShadow: "0 2px 9px rgba(0,0,0,.5)" }}>{slide.title}</h1>
                 <p className="text-white/95 text-xs md:text-sm mt-3 max-w-[340px] leading-relaxed" style={{ textShadow: "0 2px 8px rgba(0,0,0,.6)" }}>{slide.description}</p>
-                <a href="/proposta" className="inline-flex mt-5 rounded bg-[#237E45] hover:bg-[#1a6536] transition-colors text-white font-bold uppercase tracking-wide px-4 py-2.5 text-[11px]">Solicitar proposta</a>
+                <a href="/proposta" className="inline-flex mt-5 rounded bg-[#00723B] hover:bg-[#00592D] transition-colors text-white font-bold uppercase tracking-wide px-4 py-2.5 text-[11px]">Solicitar proposta</a>
               </div>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function HeroSection() {
         <button type="button" onClick={() => move(1)} aria-label="Próximo banner" className="absolute z-20 bottom-6 right-5 md:top-1/2 md:bottom-auto md:right-4 md:-translate-y-1/2 rounded-full p-2.5 bg-[#07162f]/40 hover:bg-[#07162f]/70 text-white"><ChevronRight size={22} /></button>
         <div className="absolute z-20 bottom-8 inset-x-0 flex justify-center gap-3" aria-label="Selecionar banner">
           {slides.map((slide, index) => (
-            <button key={slide.title} type="button" onClick={() => setActive(index)} aria-label={`Mostrar banner ${index + 1}`} aria-current={index === active ? "true" : undefined} className={`h-2 rounded-full transition-all ${index === active ? "w-8 bg-[#48ad6c]" : "w-2 bg-white/70"}`} />
+            <button key={slide.title} type="button" onClick={() => setActive(index)} aria-label={`Mostrar banner ${index + 1}`} aria-current={index === active ? "true" : undefined} className={`h-2 rounded-full transition-all ${index === active ? "w-8 bg-[#00723B]" : "w-2 bg-white/70"}`} />
           ))}
         </div>
       </div>
