@@ -3,22 +3,22 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 const slides = [
   {
-    image: "/assets/carroussel/loterica.jpg",
-    eyebrow: "ESPECIALISTAS NO SETOR LOTÉRICO",
-    title: "QUEM ENTENDE DE LOTÉRICA, ESCOLHE A ZKX.",
-    description: "Experiência no segmento lotérico, coletas programadas e transporte de valores com pontualidade.",
-  },
-  {
     image: "/assets/hero-frota.jpg",
     eyebrow: "TRANSPORTE DE VALORES",
     title: "SEGURANÇA QUE MOVIMENTA GRANDES OPERAÇÕES.",
     description: "Atendimento a redes comerciais e operações de mobilidade urbana no Rio de Janeiro.",
   },
   {
-    image: "/assets/carroussel/varejo.jpg",
+    image: "/assets/carroussel/loterica.jpg",
+    eyebrow: "ESPECIALISTAS NO SETOR LOTÉRICO",
+    title: "QUEM ENTENDE DE LOTÉRICA, ESCOLHE A ZKX.",
+    description: "Experiência no segmento lotérico, coletas programadas e transporte de valores com pontualidade.",
+  },
+  {
+    image: "/assets/carroussel/supermercado.jpg",
     eyebrow: "PRESENÇA E CONFIANÇA",
     title: "MAIS DE 1.000 CLIENTES ATENDIDOS.",
-    description: "Soluções para lotéricas, comércio, varejo e grandes operações.",
+    description: "Soluções para lotéricas, supermercados, varejo e grandes operações.",
   },
 ]
 
