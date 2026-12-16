@@ -53,6 +53,7 @@ export default function HeroSection() {
           >
             <img
               src={slide.image}
+              onError={(event) => { if (index === 1 && !event.currentTarget.src.endsWith("/assets/carroussel/loterica.jpg")) event.currentTarget.src = "/assets/carroussel/loterica.jpg" }}
               alt={slide.eyebrow}
               className="absolute inset-0 w-full h-full object-cover"
               style={{ objectPosition: index === 0 ? "center" : "center" }}
