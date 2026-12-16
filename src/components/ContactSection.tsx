@@ -25,53 +25,55 @@ const contactInfo = [
     icon: Phone,
     title: "Telefone",
     value: "0800 349 8027",
-    description: "Central de atendimento 24/7",
+    description: "Canal institucional de atendimento",
   },
   {
     icon: Mail,
-    title: "Email",
+    title: "E-mail",
     value: "contato@grupozkx.com.br",
-    description: "Resposta em até 2 horas",
+    description: "Envie sua solicitação comercial",
   },
   {
     icon: MapPin,
     title: "Endereço",
     value:
-      "Rua Darke de Mattos, 28 - Higienópolis, Rio de Janeiro - RJ\nCEP: 21051-470",
+      "Rua Darke de Matos, 28 - Higienópolis, Rio de Janeiro - RJ\nCEP: 21051-470",
     description: "Sede administrativa",
   },
   {
     icon: Clock,
-    title: "Horário",
-    value: "24 horas por dia",
-    description: "Todos os dias da semana",
+    title: "Atendimento",
+    value: "Consulte nossos canais",
+    description: "Consulte nossa equipe para atendimento",
   },
 ]
 
 const services = [
-  "transporte de valores",
-  "segurança patrimonial",
-  "escolta armada",
-  "transporte de carga segura",
-  "monitoramento de alarmes",
-  "monitoramento de cameras",
-  "cofres inteligentes",
-  "abastecimento de ATMs",
-  "processamento de valores",
+  "Transporte de valores",
+  "Coletas para casas lotéricas",
+  "Atendimento a redes comerciais",
+  "Operações de mobilidade urbana",
 ]
 
 const ContactSection = () => {
-  const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitting(true)
-    // Sem backend definido ainda: simula o envio e confirma ao usuário.
-    window.setTimeout(() => {
-      setSubmitting(false)
-      setSubmitted(true)
-    }, 800)
+    const values = new FormData(e.currentTarget)
+    const servicesSelected = values.getAll("servicos").join(", ")
+    const details = [
+      `Nome: ${values.get("nome") ?? ""}`,
+      `Empresa: ${values.get("empresa") ?? ""}`,
+      `E-mail: ${values.get("email") ?? ""}`,
+      `Telefone: ${values.get("telefone") ?? ""}`,
+      `Serviços: ${servicesSelected || "Não informado"}`,
+      `Mensagem: ${values.get("mensagem") ?? ""}`,
+    ]
+    const subject = encodeURIComponent("Solicitação comercial pelo site ZKX")
+    const body = encodeURIComponent(details.join("\n"))
+    window.location.href = `mailto:contato@grupozkx.com.br?subject=${subject}&body=${body}`
+    setSubmitted(true)
   }
 
   return (
@@ -109,7 +111,7 @@ const ContactSection = () => {
                   </h3>
                   <p className="text-[#6a7682]">
                     Preencha o formulário abaixo: nossos especialistas
-                    retornarão rapidamente com uma proposta exclusiva.
+                    entrarão em contato para avaliar sua necessidade.
                   </p>
                 </div>
                 <form className="space-y-6" onSubmit={handleSubmit}>
@@ -127,6 +129,7 @@ const ContactSection = () => {
                         name="nome"
                         autoComplete="name"
                         placeholder="Seu nome completo"
+                        required
                       />
                     </div>
                     <div className="space-y-2">
@@ -142,6 +145,7 @@ const ContactSection = () => {
                         name="empresa"
                         autoComplete="organization"
                         placeholder="Nome da empresa"
+                        required
                       />
                     </div>
                   </div>
@@ -160,6 +164,7 @@ const ContactSection = () => {
                         type="email"
                         autoComplete="email"
                         placeholder="seu@email.com"
+                        required
                       />
                     </div>
                     <div className="space-y-2">
@@ -177,6 +182,7 @@ const ContactSection = () => {
                         inputMode="tel"
                         autoComplete="tel"
                         placeholder="(XX) XXXXX-XXXX"
+                        required
                       />
                     </div>
                   </div>
@@ -223,7 +229,7 @@ const ContactSection = () => {
                     type="submit"
                     variant="accent"
                     size="lg"
-                    disabled={submitting}
+                    
                     className="w-full flex items-center justify-center gap-2 mt-4 font-bold disabled:opacity-70"
                     style={{
                       background: VERDE,
@@ -233,7 +239,7 @@ const ContactSection = () => {
                     }}
                   >
                     <Send className="w-5 h-5 mr-1" />
-                    {submitting ? "Enviando…" : "Enviar Solicitação"}
+                    Abrir e-mail com solicitação
                   </Button>
                   {submitted && (
                     <p
@@ -243,7 +249,7 @@ const ContactSection = () => {
                       style={{ color: VERDE }}
                     >
                       <CheckCircle className="w-4 h-4" />
-                      Solicitação enviada. Retornaremos em breve.
+                      Seu aplicativo de e-mail será aberto. Confira e envie a mensagem para concluir a solicitação.
                     </p>
                   )}
                 </form>
@@ -328,10 +334,9 @@ const ContactSection = () => {
           <Card className="border-0 shadow-md bg-[#237E45]">
             <CardContent className="p-6 text-center space-y-3 text-white">
               <CheckCircle className="w-10 h-10 mx-auto mb-2 text-[#BFC8CC]" />
-              <h4 className="font-bold">Garantia de Segurança</h4>
+              <h4 className="font-bold">Compromisso com a segurança</h4>
               <p className="text-sm text-white/90">
-                Todos os nossos serviços possuem seguro total e certificações
-                reconhecidas nacionalmente.
+                Atuamos com planejamento e procedimentos de segurança adequados ao transporte de valores.
               </p>
             </CardContent>
           </Card>
