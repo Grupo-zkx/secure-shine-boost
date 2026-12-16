@@ -1,111 +1,82 @@
-import { motion } from "framer-motion"
-import { heroSlogans, heroBadges, heroTagline } from "@/data/hero"
+import { useEffect, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-const VERDE = "#237E45"
+const slides = [
+  {
+    image: "/assets/carroussel/loterica.jpg",
+    eyebrow: "ESPECIALISTAS NO SETOR LOTÉRICO",
+    title: "QUEM ENTENDE DE LOTÉRICA, ESCOLHE A ZKX.",
+    description: "Experiência no segmento lotérico, coletas programadas e transporte de valores com pontualidade.",
+  },
+  {
+    image: "/assets/hero-frota.jpg",
+    eyebrow: "TRANSPORTE DE VALORES",
+    title: "SEGURANÇA QUE MOVIMENTA GRANDES OPERAÇÕES.",
+    description: "Atendimento a redes comerciais e operações de mobilidade urbana no Rio de Janeiro.",
+  },
+  {
+    image: "/assets/carroussel/varejo.jpg",
+    eyebrow: "PRESENÇA E CONFIANÇA",
+    title: "MAIS DE 1.000 CLIENTES ATENDIDOS.",
+    description: "Soluções para lotéricas, comércio, varejo e grandes operações.",
+  },
+]
 
-/**
- * HeroSection - Institucional ZKX ("imagem 1")
- * Banner estático: foto da frota de carros-fortes com os slogans institucionais
- * sobrepostos (PROTEGENDO / COMPROMISSO / TECNOLOGIA) e a faixa de selos
- * (SEGURANÇA · CONFIANÇA · EXCELÊNCIA + "Quem é daqui, Atende Melhor!").
- * Sem typewriter, botão de proposta ou descrição — conforme plano de alterações.
- */
-const HeroSection = () => (
-  <section
-    id="home"
-    aria-label="Transporte de Valores e Segurança ZKX"
-    className="w-full relative flex flex-col"
-    style={{ minHeight: "75vh", background: "#08142d" }}
-  >
-    {/* Imagem nova da frota real ZKX (imagem 1) — fundo único */}
-    <div
-      className="absolute inset-0"
-      aria-hidden="true"
-      style={{
-        backgroundImage: "url(/assets/hero-frota.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    />
+export default function HeroSection() {
+  const [active, setActive] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
-    {/* Degradê azul-escuro esquerda→direita, fadando para transparente
-        (dá legibilidade aos slogans sem esconder a frota à direita) */}
-    <div
-      className="absolute inset-0"
-      aria-hidden="true"
-      style={{
-        background:
-          "linear-gradient(90deg, rgba(6,17,40,0.70) 0%, rgba(8,22,52,0.44) 34%, rgba(10,28,64,0.16) 62%, rgba(10,28,64,0) 100%)",
-      }}
-    />
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(query.matches)
+    const handleChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    query.addEventListener("change", handleChange)
+    return () => query.removeEventListener("change", handleChange)
+  }, [])
 
-    <motion.div
-      className="relative z-10 flex-1 flex flex-col"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7 }}
-      style={{ minHeight: "75vh" }}
-    >
-      {/* Slogans institucionais — ancorados no topo-esquerda (espaço vazio do banner) */}
-      <div className="flex-1 flex items-start">
-        <div className="w-full max-w-[1200px] mr-auto px-6 md:px-8 pt-8 md:pt-12 pb-16">
-          <ul className="flex flex-col gap-3 md:gap-4">
-            {heroSlogans.map(({ icon: Icon, title, subtitle }) => (
-              <li key={title} className="flex items-center gap-4 md:gap-5">
-                <span
-                  className="flex items-center justify-center rounded-full flex-shrink-0"
-                  style={{
-                    width: 52,
-                    height: 52,
-                    background: "rgba(255,255,255,0.10)",
-                    border: "1.5px solid rgba(255,255,255,0.35)",
-                  }}
-                >
-                  <Icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <span
-                    className="text-white font-extrabold tracking-wide text-[0.6875rem] md:text-[1.03125rem]"
-                    style={{ textShadow: "0 2px 14px rgba(0,0,0,.45)" }}
-                  >
-                    {title}
-                  </span>
-                  <span
-                    className="text-white/85 font-medium text-[0.4125rem] md:text-[0.55rem] tracking-wider uppercase"
-                    style={{ textShadow: "0 1px 10px rgba(0,0,0,.5)" }}
-                  >
-                    {subtitle}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+  useEffect(() => {
+    if (reducedMotion) return
+    const interval = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 6500)
+    return () => window.clearInterval(interval)
+  }, [reducedMotion])
+
+  const move = (direction: number) => setActive((current) => (current + direction + slides.length) % slides.length)
+
+  return (
+    <section id="home" className="relative w-full overflow-hidden bg-[#08142d]" aria-label="Destaques ZKX">
+      <div className="relative min-h-[590px] md:min-h-[690px]">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.title}
+            className={`absolute inset-0 transition-opacity duration-700 ${active === index ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"}`}
+            aria-hidden={active !== index}
+          >
+            <img
+              src={slide.image}
+              alt={slide.eyebrow}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: index === 0 ? "center" : "center" }}
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#07162f]/95 via-[#07162f]/70 to-[#07162f]/20" />
+            <div className="relative z-10 container mx-auto px-6 md:px-12 min-h-[590px] md:min-h-[690px] flex items-center">
+              <div className="max-w-[750px] pt-8 pb-20">
+                <span className="inline-block text-[#a3dfb4] text-xs md:text-sm font-bold tracking-[.22em] uppercase mb-6">{slide.eyebrow}</span>
+                <h1 className="text-white text-4xl sm:text-5xl md:text-6xl font-black uppercase leading-[1.07] tracking-tight">{slide.title}</h1>
+                <p className="text-white/90 text-base md:text-xl mt-6 max-w-[600px] leading-relaxed">{slide.description}</p>
+                <a href="/proposta" className="inline-flex mt-8 rounded-md bg-[#237E45] hover:bg-[#1a6536] transition-colors text-white font-bold uppercase tracking-wide px-7 py-4 text-sm">Solicitar proposta</a>
+              </div>
+            </div>
+          </div>
+        ))}
+        <button type="button" onClick={() => move(-1)} aria-label="Banner anterior" className="absolute z-20 bottom-6 left-6 md:top-1/2 md:bottom-auto md:left-4 -translate-y-0 md:-translate-y-1/2 rounded-full p-2.5 bg-white/15 hover:bg-white/30 text-white"><ChevronLeft size={24}/></button>
+        <button type="button" onClick={() => move(1)} aria-label="Próximo banner" className="absolute z-20 bottom-6 right-6 md:top-1/2 md:bottom-auto md:right-4 -translate-y-0 md:-translate-y-1/2 rounded-full p-2.5 bg-white/15 hover:bg-white/30 text-white"><ChevronRight size={24}/></button>
+        <div className="absolute z-20 bottom-8 inset-x-0 flex justify-center gap-3" aria-label="Selecionar banner">
+          {slides.map((slide, index) => (
+            <button key={slide.title} type="button" onClick={() => setActive(index)} aria-label={`Mostrar banner ${index + 1}`} aria-current={index === active ? "true" : undefined} className={`h-2.5 rounded-full transition-all ${index === active ? "w-9 bg-[#48ad6c]" : "w-2.5 bg-white/60"}`}/>
+          ))}
         </div>
       </div>
-
-      {/* Faixa inferior: selos + tagline */}
-      <div
-        className="w-full"
-        style={{ background: `${VERDE}f2`, borderTop: "2px solid rgba(255,255,255,.12)" }}
-      >
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <ul className="w-full sm:w-auto flex flex-wrap items-center justify-start gap-x-3 gap-y-2 md:gap-8">
-            {heroBadges.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-1.5">
-                <Icon className="w-4 h-4 md:w-5 md:h-5 text-white/90 flex-shrink-0" />
-                <span className="text-white font-semibold text-[10px] sm:text-xs md:text-sm tracking-wide md:tracking-widest uppercase whitespace-nowrap">
-                  {label}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <span className="text-white font-semibold italic text-sm md:text-base text-center">
-            {heroTagline}
-          </span>
-        </div>
-      </div>
-    </motion.div>
-  </section>
-)
-
-export default HeroSection
+    </section>
+  )
+}
