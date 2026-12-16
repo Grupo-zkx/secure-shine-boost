@@ -24,8 +24,8 @@ const slides = [
 const sectors = [
   { name: "POSTOS", src: "/assets/carroussel/rede_combustivel.jpg" },
   { name: "MERCADOS", src: "/assets/carroussel/supermercado.jpg" },
-  { name: "TRENS", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Estação_Corte_8_-_Trem_Serie_3000.jpg" },
-  { name: "METRÔ", src: "https://www.gov.br/mdr/pt-br/noticias/metro-do-rio-de-janeiro-e-autorizado-pelo-governo-federal-a-captar-r-1-2-bilhao-no-mercado-com-incentivos-fiscais-para-investidores/metro_rio_de_janeiro.jpg" },
+  { name: "TRENS", src: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
+  { name: "METRÔ", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960" },
 ]
 
 export default function HeroSection() {
