@@ -14,7 +14,7 @@ type FormData = {
   message?: string
 }
 
-const VERDE = "#00723B"
+const VERDE = "#1C5F1F"
 const PRATA = "#BFC8CC"
 
 export default function ProposePage(): JSX.Element {
@@ -153,7 +153,7 @@ export default function ProposePage(): JSX.Element {
             <input
               {...register("company", { required: "Informe a empresa" })}
               autoComplete="organization"
-              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#00723B]/30"
+              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#1C5F1F]/30"
             />
             {errors.company && (
               <span className="text-xs text-red-600 mt-1">
@@ -171,7 +171,7 @@ export default function ProposePage(): JSX.Element {
                 required: "Informe o nome de contato",
               })}
               autoComplete="name"
-              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#00723B]/30"
+              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#1C5F1F]/30"
             />
             {errors.contactName && (
               <span className="text-xs text-red-600 mt-1">
@@ -192,7 +192,7 @@ export default function ProposePage(): JSX.Element {
                   message: "E-mail inválido",
                 },
               })}
-              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#00723B]/30"
+              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#1C5F1F]/30"
             />
             {errors.email && (
               <span className="text-xs text-red-600 mt-1">
@@ -208,7 +208,7 @@ export default function ProposePage(): JSX.Element {
               inputMode="tel"
               autoComplete="tel"
               {...register("phone", { required: "Informe o telefone" })}
-              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#00723B]/30"
+              className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#1C5F1F]/30"
               placeholder="(21) 99999-9999"
             />
             {errors.phone && (
@@ -225,7 +225,7 @@ export default function ProposePage(): JSX.Element {
           </span>
           <select
             {...register("service", { required: "Selecione um serviço" })}
-            className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#00723B]/30"
+            className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#1C5F1F]/30"
           >
             <option value="" disabled>
               Selecione…
@@ -249,7 +249,7 @@ export default function ProposePage(): JSX.Element {
           </span>
           <textarea
             {...register("message")}
-            className="px-3 py-2 rounded border border-[#e6eaeb] min-h-[120px] focus:ring-2 focus:ring-[#00723B]/30"
+            className="px-3 py-2 rounded border border-[#e6eaeb] min-h-[120px] focus:ring-2 focus:ring-[#1C5F1F]/30"
             placeholder="Descreva volume, frequência, locais e observações"
           />
         </label>
@@ -258,7 +258,7 @@ export default function ProposePage(): JSX.Element {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="bg-[#00723B] hover:bg-[#00592D] px-4 py-2"
+            className="bg-[#1C5F1F] hover:bg-[#164C19] px-4 py-2"
           >
             {isSubmitting ? "Enviando..." : "Solicitar Proposta"}
           </Button>
