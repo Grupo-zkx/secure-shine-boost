@@ -5,29 +5,29 @@ const values = [
     img: "/assets/about-icons/compromisso-cliente.png",
     title: "Compromisso com o cliente",
     description:
-      "Atendimento proximo, transparente e focado em superar expectativas.",
+      "Atendimento próximo, transparente e focado nas necessidades de cada cliente.",
   },
   {
     img: "/assets/about-icons/eficiencia-operacional.png",
-    title: "Eficiencia operacional",
-    description: "Frota blindada moderna, monitoramento e processos ageis.",
+    title: "Eficiência operacional",
+    description: "Frota blindada, planejamento de rotas e processos ágeis.",
   },
   {
     img: "/assets/about-icons/inovacao-constante.png",
-    title: "Inovacao constante",
+    title: "Inovação constante",
     description: "Soluções inteligentes para um setor em transformação.",
   },
   {
     img: "/assets/about-icons/seguranca-total.png",
-    title: "Segurança Total",
+    title: "Segurança operacional",
     description:
-      "Protecão máxima de valores e patrimônios, com tecnologia de ponta e protocolos rígorosos.",
+      "Transporte e recolhimento de valores com procedimentos rigorosos.",
   },
   {
     img: "/assets/about-icons/integridade-credibilidade.png",
-    title: "integridade e credibilidade",
+    title: "Integridade e credibilidade",
     description:
-      "Mais de 20 anos de experiência e confiança reconhecida no mercado.",
+      "Uma empresa nova apoiada na experiência empresarial de seu fundador.",
   },
 ]
 
@@ -60,10 +60,9 @@ const AboutSection = () => (
           </h3>
           <div className="text-base text-left text-[#5a666c] space-y-4 leading-relaxed mx-auto">
             <p>
-              Com mais de <strong>20 anos de experiência</strong> em diferentes
-              segmentos – loterias, farmácias, construção civil e serviços – o
-              grupo construiu sua história com credibilidade, inovação e
-              compromisso com a excelência.
+              Com uma trajetória empresarial de mais de <strong>20 anos</strong> em
+              segmentos como loterias, farmácias, construção civil e serviços,
+              o fundador da ZKX construiu experiência em gestão e operações.
             </p>
             <p>
               A partir dessa base sólida, surge a{" "}
@@ -84,7 +83,7 @@ const AboutSection = () => (
           </h3>
           <div className="text-base text-left text-[#5a666c] space-y-4 leading-relaxed mx-auto">
             <p>
-              A trajetória do grupo Zkx teve início com a inspiração do nosso
+              A trajetória do Grupo ZKX teve início com a inspiração do nosso
               fundador, que começou sua vida profissional no setor bancário,
               onde desenvolveu um profundo entendimento sobre responsabilidade,
               compromisso e organização.
@@ -119,9 +118,9 @@ const AboutSection = () => (
               alto padrão de eficiência, confiabilidade e segurança.
             </p>
             <p>
-              Assim surgiu a ZKX: com DNA empreendedor, visão estratégica e
-              compromisso com a excelência, preparada para atender às demandas
-              de um mercado exigente e em constante transformação.
+              Fundada em 2025, a ZKX Transporte de Valores e Segurança ampliou suas
+              operações no Rio de Janeiro e hoje atende mais de 1.000 clientes,
+              incluindo lotéricas, redes comerciais e operações de mobilidade urbana.
             </p>
           </div>
         </div>
