@@ -9,7 +9,7 @@ const slides = [
     description: "Atendimento a redes comerciais e operações de mobilidade urbana no Rio de Janeiro.",
   },
   {
-    image: "/assets/carroussel/loterica.jpg",
+    image: "/assets/lotobel-banner.jpg",
     eyebrow: "ESPECIALISTAS NO SETOR LOTÉRICO",
     title: "QUEM ENTENDE DE LOTÉRICA, ESCOLHE A ZKX.",
     description: "Experiência no segmento lotérico, coletas programadas e transporte de valores com pontualidade.",
