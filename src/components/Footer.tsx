@@ -12,7 +12,7 @@ const contactInfo = [
   },
   {
     icon: Mail,
-    label: "Email",
+    label: "E-mail",
     value: "contato@grupozkx.com.br",
   },
   {
@@ -65,19 +65,19 @@ function scrollToTop() {
 }
 
 const Footer = () => (
-  <footer className="bg-[#00723B] border-t-0">
-    <div className="container mx-auto px-4">
-      <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-8 py-9">
+  <footer className="bg-[#0e2b35] border-t-4 border-[#00723B]">
+    <div className="container mx-auto px-5 md:px-8">
+      <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-10 md:gap-14 py-12 md:py-14">
         {/* Logo e contato */}
-        <div className="flex flex-col items-center md:items-start gap-3 min-w-[210px]">
-          <div className="flex items-center gap-2 mb-1">
+        <div className="flex flex-col items-start gap-5">
+          <div className="flex items-center gap-3">
             {/* Logo SVG/PNG substituindo o Shield */}
             <img
               src="/assets/logo/grupo_zkx_branco.svg"
               alt="ZKX Logo"
               width={40}
               height={40}
-              className="w-10 h-10 object-contain"
+              className="w-11 h-11 object-contain"
               draggable={false}
             />
             <div className="flex flex-col justify-center">
@@ -96,7 +96,7 @@ const Footer = () => (
               </span>
             </div>
           </div>
-          <ul className="text-xs text-white/85 font-medium space-y-1">
+          <ul className="text-xs sm:text-sm text-white/75 font-medium space-y-2">
             {contactInfo.map(({ icon: Icon, value }, idx) => (
               <li key={idx} className="flex items-center gap-2">
                 <Icon className="w-4 h-4 text-white/90" />
@@ -109,17 +109,17 @@ const Footer = () => (
         </div>
 
         {/* Quick links institucionais */}
-        <div className="flex flex-col items-center md:items-start gap-1">
-          <h3 className="font-semibold text-xs uppercase mb-1 text-white/60 tracking-wider">
+        <div className="flex flex-col items-start gap-4">
+          <h3 className="font-bold text-[11px] uppercase text-white/55 tracking-[.17em]">
             Navegação
           </h3>
-          <ul className="flex flex-wrap gap-3 justify-center md:justify-start">
+          <ul className="flex flex-col gap-3">
             {quickLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   to={link.to}
-                  className="text-xs text-white/90 hover:text-[#BFC8CC] transition px-1 font-semibold"
-                  style={{ textTransform: "capitalize" }}
+                  className="text-sm text-white/80 hover:text-white transition font-medium"
+                  
                 >
                   {link.label}
                 </Link>
@@ -129,11 +129,11 @@ const Footer = () => (
         </div>
 
         {/* Redes sociais */}
-        <div className="flex flex-col items-center md:items-end gap-2">
+        <div className="flex flex-col items-start md:items-end gap-4">
           <h3 className="font-semibold text-xs uppercase mb-1 text-white/60 tracking-wider">
             Redes Sociais
           </h3>
-          <div className="flex flex-wrap gap-2 justify-center md:justify-end max-w-[180px]">
+          <div className="flex flex-wrap gap-2 justify-start md:justify-end max-w-[220px]">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -142,7 +142,7 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-9 h-9 rounded-md flex items-center justify-center bg-white/10 text-white hover:bg-white/30 transition"
+                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-[#00723B] transition"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -159,13 +159,13 @@ const Footer = () => (
       </div>
 
       {/* Bottom bar instituicional */}
-      <div className="border-t border-white/10 py-3 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-white/85">
+      <div className="border-t border-white/15 py-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs text-white/65">
         <div>© {new Date().getFullYear()} Grupo ZKX. Todos os direitos reservados.</div>
         <div className="flex items-center gap-4">
           <a href="mailto:contato@grupozkx.com.br?subject=Privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados" className="hover:text-[#BFC8CC] transition font-semibold">Contato sobre privacidade</a>
           <button
             onClick={scrollToTop}
-            className="w-8 h-8 bg-white/20 hover:bg-white/40 rounded-md flex items-center justify-center transition ml-1"
+            className="w-9 h-9 bg-white/10 hover:bg-[#00723B] rounded-md flex items-center justify-center transition ml-1"
             aria-label="Voltar ao topo"
           >
             <ArrowUp className="w-4 h-4 text-white" />
