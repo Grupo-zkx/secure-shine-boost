@@ -1,7 +1,7 @@
 import { Phone, Mail, MapPin, ArrowUp } from "lucide-react"
 import { Link } from "react-router-dom"
 
-const VERDE = "#00723B"
+const VERDE = "#1C5F1F"
 const PRATA = "#BFC8CC"
 
 const contactInfo = [
@@ -65,7 +65,7 @@ function scrollToTop() {
 }
 
 const Footer = () => (
-  <footer className="bg-[#0e2b35] border-t-4 border-[#00723B]">
+  <footer className="bg-[#0e2b35] border-t-4 border-[#1C5F1F]">
     <div className="container mx-auto px-5 md:px-8">
       <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-10 md:gap-14 py-12 md:py-14">
         {/* Logo e contato */}
@@ -142,7 +142,7 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-[#00723B] transition"
+                className="w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-[#1C5F1F] transition"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -165,7 +165,7 @@ const Footer = () => (
           <a href="mailto:contato@grupozkx.com.br?subject=Privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados" className="hover:text-[#BFC8CC] transition font-semibold">Contato sobre privacidade</a>
           <button
             onClick={scrollToTop}
-            className="w-9 h-9 bg-white/10 hover:bg-[#00723B] rounded-md flex items-center justify-center transition ml-1"
+            className="w-9 h-9 bg-white/10 hover:bg-[#1C5F1F] rounded-md flex items-center justify-center transition ml-1"
             aria-label="Voltar ao topo"
           >
             <ArrowUp className="w-4 h-4 text-white" />
