@@ -1,4 +1,4 @@
-const VERDE = "#00723B"
+const VERDE = "#1C5F1F"
 
 const values = [
   {
@@ -53,7 +53,7 @@ const AboutSection = () => (
         {/* Apresentação institucional e trajetória — informações distintas entre fundador e transportadora */}
         <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-16 mb-14">
           <div>
-            <span className="font-bold text-xs tracking-[.18em] uppercase text-[#00723B]">Quem somos</span>
+            <span className="font-bold text-xs tracking-[.18em] uppercase text-[#1C5F1F]">Quem somos</span>
             <h2 className="text-2xl lg:text-3xl font-bold uppercase mt-3 mb-5" style={{ color: VERDE }}>
               Sobre a ZKX
             </h2>
@@ -76,7 +76,7 @@ const AboutSection = () => (
             </div>
           </div>
           <div>
-            <span className="font-bold text-xs tracking-[.18em] uppercase text-[#00723B]">Nossa trajetória</span>
+            <span className="font-bold text-xs tracking-[.18em] uppercase text-[#1C5F1F]">Nossa trajetória</span>
             <h2 className="text-2xl lg:text-3xl font-bold uppercase mt-3 mb-5" style={{ color: VERDE }}>
               Experiência que impulsiona o futuro
             </h2>
