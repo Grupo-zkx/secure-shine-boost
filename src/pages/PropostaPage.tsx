@@ -25,7 +25,7 @@ export default function ProposePage(): JSX.Element {
     reset,
   } = useForm<FormData>({
     mode: "onChange",
-    defaultValues: { service: "Transporte de numerário" },
+    defaultValues: { service: "Transporte de Valores" },
   })
 
   const [status, setStatus] = useState<{
@@ -51,7 +51,7 @@ export default function ProposePage(): JSX.Element {
       setStatus({
         type: "success",
         message:
-          "Proposta solicitada com sucesso. Retornaremos em até 3 dias úteis.",
+          "Proposta solicitada com sucesso. Nossa equipe entrará em contato pelos dados informados.",
       })
       reset()
     } catch (err: any) {
@@ -107,7 +107,7 @@ export default function ProposePage(): JSX.Element {
             className="mt-4 max-w-lg text-white/90 font-medium text-base md:text-lg"
             style={{ textShadow: "0 1px 10px rgba(0,0,0,.5)" }}
           >
-            Conte suas necessidades — nossa equipe retorna em até 3 dias úteis.
+            Conte suas necessidades para receber um atendimento comercial personalizado.
           </p>
         </motion.div>
         <div
@@ -209,7 +209,7 @@ export default function ProposePage(): JSX.Element {
               autoComplete="tel"
               {...register("phone", { required: "Informe o telefone" })}
               className="px-3 py-2 rounded border border-[#e6eaeb] focus:ring-2 focus:ring-[#237E45]/30"
-              placeholder="(11) 99999-9999"
+              placeholder="(21) 99999-9999"
             />
             {errors.phone && (
               <span className="text-xs text-red-600 mt-1">
@@ -283,7 +283,7 @@ export default function ProposePage(): JSX.Element {
         )}
 
         <p className="mt-3 text-xs text-slate-500">
-          Receberemos sua solicitação e retornaremos em até 3 dias úteis.
+          Seus dados serão utilizados para o retorno da solicitação comercial.
         </p>
       </form>
       </motion.div>
