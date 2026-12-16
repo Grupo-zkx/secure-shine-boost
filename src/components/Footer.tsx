@@ -67,25 +67,25 @@ function scrollToTop() {
 const Footer = () => (
   <footer className="bg-[#1C5F1F] border-t border-white/10">
     <div className="container mx-auto px-5 md:px-8">
-      <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-6 md:gap-10 py-6 md:py-8">
+      <div className="grid grid-cols-1 md:grid-cols-[1.45fr_0.75fr_0.85fr] gap-4 md:gap-8 py-4 md:py-4">
         {/* Logo e contato */}
-        <div className="flex flex-col items-start gap-3">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col items-start gap-1">
+          <div className="flex items-center gap-2">
             {/* Logo SVG/PNG substituindo o Shield */}
             <img
               src="/assets/logo/grupo_zkx_branco.svg"
               alt="ZKX Logo"
               width={40}
               height={40}
-              className="w-11 h-11 object-contain"
+              className="w-9 h-9 object-contain"
               draggable={false}
             />
             <div className="flex flex-col justify-center">
-              <span className="font-black text-lg md:text-xl tracking-wide text-white leading-tight">
+              <span className="font-black text-base md:text-lg tracking-wide text-white leading-tight">
                 GRUPO ZKX
               </span>
               <span
-                className="text-[0.75rem] md:text-sm font-semibold tracking-wider text-white/65 mt-0.5"
+                className="text-[10px] md:text-xs font-semibold tracking-wide text-white/75 mt-0.5"
                 style={{
                   lineHeight: 1.15,
                   letterSpacing: ".04em",
@@ -96,7 +96,7 @@ const Footer = () => (
               </span>
             </div>
           </div>
-          <ul className="text-xs text-white/75 font-medium space-y-1">
+          <ul className="text-[11px] text-white/80 font-medium space-y-0.5">
             {contactInfo.map(({ icon: Icon, value }, idx) => (
               <li key={idx} className="flex items-center gap-2">
                 <Icon className="w-4 h-4 text-white/90" />
@@ -113,12 +113,12 @@ const Footer = () => (
           <h3 className="font-bold text-[11px] uppercase text-white/55 tracking-[.17em]">
             Navegação
           </h3>
-          <ul className="flex flex-col gap-1.5">
+          <ul className="flex flex-col gap-0.5">
             {quickLinks.map((link) => (
               <li key={link.label}>
                 <Link
                   to={link.to}
-                  className="text-sm text-white/80 hover:text-white transition font-medium"
+                  className="text-xs text-white/85 hover:text-white transition font-medium"
                   
                 >
                   {link.label}
@@ -129,11 +129,11 @@ const Footer = () => (
         </div>
 
         {/* Redes sociais */}
-        <div className="flex flex-col items-start md:items-end gap-2">
+        <div className="flex flex-col items-start md:items-end gap-1">
           <h3 className="font-semibold text-xs uppercase mb-1 text-white/60 tracking-wider">
             Redes Sociais
           </h3>
-          <div className="flex flex-wrap gap-2 justify-start md:justify-end max-w-[220px]">
+          <div className="flex flex-wrap gap-1.5 justify-start md:justify-end max-w-[240px]">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -142,7 +142,7 @@ const Footer = () => (
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition"
+                className="w-7 h-7 rounded-md flex items-center justify-center bg-white/10 text-white hover:bg-white/20 transition"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -159,13 +159,13 @@ const Footer = () => (
       </div>
 
       {/* Bottom bar instituicional */}
-      <div className="border-t border-white/15 py-3 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-xs text-white/65">
+      <div className="border-t border-white/15 py-2 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 text-[11px] text-white/65">
         <div>© {new Date().getFullYear()} Grupo ZKX. Todos os direitos reservados.</div>
         <div className="flex items-center gap-4">
           <a href="mailto:contato@grupozkx.com.br?subject=Privacidade%20e%20prote%C3%A7%C3%A3o%20de%20dados" className="hover:text-[#BFC8CC] transition font-semibold">Contato sobre privacidade</a>
           <button
             onClick={scrollToTop}
-            className="w-9 h-9 bg-white/10 hover:bg-[#1C5F1F] rounded-md flex items-center justify-center transition ml-1"
+            className="w-7 h-7 bg-white/10 hover:bg-white/20 rounded-md flex items-center justify-center transition ml-1"
             aria-label="Voltar ao topo"
           >
             <ArrowUp className="w-4 h-4 text-white" />
