@@ -26,7 +26,7 @@ const clientSegments = [
   },
   {
     image: "/assets/carroussel/loterica.jpg",
-    text: "Lotérica",
+    text: "Casas Lotéricas",
     description: "Especialistas no atendimento a casas lotéricas",
   },
   {
