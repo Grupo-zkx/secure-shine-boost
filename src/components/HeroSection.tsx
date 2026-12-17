@@ -1,111 +1,100 @@
-import { motion } from "framer-motion"
-import { heroSlogans, heroBadges, heroTagline } from "@/data/hero"
+import { useEffect, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-const VERDE = "#237E45"
+const slides = [
+  {
+    image: "/assets/hero-frota.jpg",
+    eyebrow: "TRANSPORTE DE VALORES",
+    title: "SEGURANÇA QUE MOVIMENTA GRANDES OPERAÇÕES.",
+    description: "Atendimento seguro e pontual para empresas de diferentes segmentos no Rio de Janeiro.",
+  },
+  {
+    image: "https://raw.githubusercontent.com/Grupo-zkx/secure-shine-boost/main/public/assets/lotobel-banner.jpg",
+    eyebrow: "ESPECIALISTAS EM LOTÉRICAS",
+    title: "QUEM ENTENDE DE LOTÉRICA, ESCOLHE A ZKX.",
+    description: "Experiência e compromisso no recolhimento de valores das casas lotéricas.",
+  },
+  {
+    eyebrow: "SOLUÇÕES PARA DIFERENTES SETORES",
+    title: "MAIS DE 1.000 CLIENTES ATENDIDOS.",
+    description: "Postos, mercados, trens, metrô e grandes operações comerciais.",
+  },
+]
 
-/**
- * HeroSection - Institucional ZKX ("imagem 1")
- * Banner estático: foto da frota de carros-fortes com os slogans institucionais
- * sobrepostos (PROTEGENDO / COMPROMISSO / TECNOLOGIA) e a faixa de selos
- * (SEGURANÇA · CONFIANÇA · EXCELÊNCIA + "Quem é daqui, Atende Melhor!").
- * Sem typewriter, botão de proposta ou descrição — conforme plano de alterações.
- */
-const HeroSection = () => (
-  <section
-    id="home"
-    aria-label="Transporte de Valores e Segurança ZKX"
-    className="w-full relative flex flex-col"
-    style={{ minHeight: "75vh", background: "#08142d" }}
-  >
-    {/* Imagem nova da frota real ZKX (imagem 1) — fundo único */}
-    <div
-      className="absolute inset-0"
-      aria-hidden="true"
-      style={{
-        backgroundImage: "url(/assets/hero-frota.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    />
+const sectors = [
+  { name: "POSTOS", src: "/assets/carroussel/rede_combustivel.jpg" },
+  { name: "MERCADOS", src: "/assets/carroussel/supermercado.jpg" },
+  { name: "TRENS", src: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
+  { name: "METRÔ", src: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960" },
+]
 
-    {/* Degradê azul-escuro esquerda→direita, fadando para transparente
-        (dá legibilidade aos slogans sem esconder a frota à direita) */}
-    <div
-      className="absolute inset-0"
-      aria-hidden="true"
-      style={{
-        background:
-          "linear-gradient(90deg, rgba(6,17,40,0.70) 0%, rgba(8,22,52,0.44) 34%, rgba(10,28,64,0.16) 62%, rgba(10,28,64,0) 100%)",
-      }}
-    />
+export default function HeroSection() {
+  const [active, setActive] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
-    <motion.div
-      className="relative z-10 flex-1 flex flex-col"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7 }}
-      style={{ minHeight: "75vh" }}
-    >
-      {/* Slogans institucionais — ancorados no topo-esquerda (espaço vazio do banner) */}
-      <div className="flex-1 flex items-start">
-        <div className="w-full max-w-[1200px] mr-auto px-6 md:px-8 pt-8 md:pt-12 pb-16">
-          <ul className="flex flex-col gap-3 md:gap-4">
-            {heroSlogans.map(({ icon: Icon, title, subtitle }) => (
-              <li key={title} className="flex items-center gap-4 md:gap-5">
-                <span
-                  className="flex items-center justify-center rounded-full flex-shrink-0"
-                  style={{
-                    width: 52,
-                    height: 52,
-                    background: "rgba(255,255,255,0.10)",
-                    border: "1.5px solid rgba(255,255,255,0.35)",
-                  }}
-                >
-                  <Icon className="w-6 h-6 md:w-7 md:h-7 text-white" />
-                </span>
-                <span className="flex flex-col leading-tight">
-                  <span
-                    className="text-white font-extrabold tracking-wide text-[0.6875rem] md:text-[1.03125rem]"
-                    style={{ textShadow: "0 2px 14px rgba(0,0,0,.45)" }}
-                  >
-                    {title}
-                  </span>
-                  <span
-                    className="text-white/85 font-medium text-[0.4125rem] md:text-[0.55rem] tracking-wider uppercase"
-                    style={{ textShadow: "0 1px 10px rgba(0,0,0,.5)" }}
-                  >
-                    {subtitle}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(query.matches)
+    const change = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    query.addEventListener("change", change)
+    return () => query.removeEventListener("change", change)
+  }, [])
+
+  useEffect(() => {
+    if (reducedMotion) return
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % slides.length), 7000)
+    return () => window.clearInterval(timer)
+  }, [reducedMotion])
+
+  const move = (direction: number) => setActive((current) => (current + direction + slides.length) % slides.length)
+
+  return (
+    <section id="home" className="relative w-full overflow-hidden bg-[#08142d]" aria-label="Destaques ZKX">
+      <div className="relative min-h-[520px] md:min-h-[650px]">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.title}
+            className={`absolute inset-0 transition-opacity duration-700 ${active === index ? "opacity-100 z-10" : "opacity-0 pointer-events-none z-0"}`}
+            aria-hidden={active !== index}
+          >
+            {index === 2 ? (
+              <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-[3px] bg-[#08142d]">
+                {sectors.map((sector) => (
+                  <div key={sector.name} className="relative overflow-hidden">
+                    <img src={sector.src} alt={`Operação: ${sector.name}`} className="absolute inset-0 w-full h-full object-cover object-center" loading="lazy" />
+                    <span className="absolute right-3 bottom-3 rounded bg-[#07162f]/65 px-2.5 py-1 text-[10px] sm:text-xs tracking-[.13em] font-bold text-white">{sector.name}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <img
+                src={slide.image}
+                alt={index === 0 ? "Frota de carros-fortes ZKX na sede" : "Carro-forte ZKX na lotérica Lotobel"}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+                loading={index === 0 ? "eager" : "lazy"}
+                onError={(event) => { if (index === 1 && !event.currentTarget.src.endsWith("/assets/carroussel/loterica.jpg")) event.currentTarget.src = "/assets/carroussel/loterica.jpg" }}
+              />
+            )}
+            {/* Sombra somente no lado esquerdo para preservar os veículos e as fotos. */}
+            <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(6,18,40,.73) 0%,rgba(6,18,40,.34) 30%,rgba(6,18,40,.07) 57%,transparent 83%)" }} />
+            <div className="relative z-10 container mx-auto px-5 sm:px-8 md:px-12 min-h-[520px] md:min-h-[650px] flex items-start">
+              <div className="max-w-[385px] md:max-w-[440px] pt-10 md:pt-14 pb-20">
+                <span className="inline-block text-[#d5efe2] text-[10px] md:text-[11px] font-bold tracking-[.19em] uppercase mb-3">{slide.eyebrow}</span>
+                <h1 className="text-white text-xl sm:text-2xl md:text-[28px] font-extrabold uppercase leading-[1.13] tracking-tight" style={{ textShadow: "0 2px 9px rgba(0,0,0,.5)" }}>{slide.title}</h1>
+                <p className="text-white/95 text-xs md:text-sm mt-3 max-w-[340px] leading-relaxed" style={{ textShadow: "0 2px 8px rgba(0,0,0,.6)" }}>{slide.description}</p>
+                <a href="/proposta" className="inline-flex mt-5 rounded bg-[#1C5F1F] hover:bg-[#164C19] transition-colors text-white font-bold uppercase tracking-wide px-4 py-2.5 text-[11px]">Solicitar proposta</a>
+              </div>
+            </div>
+          </div>
+        ))}
+        <button type="button" onClick={() => move(-1)} aria-label="Banner anterior" className="absolute z-20 bottom-6 left-5 md:top-1/2 md:bottom-auto md:left-4 md:-translate-y-1/2 rounded-full p-2.5 bg-[#07162f]/40 hover:bg-[#07162f]/70 text-white"><ChevronLeft size={22} /></button>
+        <button type="button" onClick={() => move(1)} aria-label="Próximo banner" className="absolute z-20 bottom-6 right-5 md:top-1/2 md:bottom-auto md:right-4 md:-translate-y-1/2 rounded-full p-2.5 bg-[#07162f]/40 hover:bg-[#07162f]/70 text-white"><ChevronRight size={22} /></button>
+        <div className="absolute z-20 bottom-8 inset-x-0 flex justify-center gap-3" aria-label="Selecionar banner">
+          {slides.map((slide, index) => (
+            <button key={slide.title} type="button" onClick={() => setActive(index)} aria-label={`Mostrar banner ${index + 1}`} aria-current={index === active ? "true" : undefined} className={`h-2 rounded-full transition-all ${index === active ? "w-8 bg-[#1C5F1F]" : "w-2 bg-white/70"}`} />
+          ))}
         </div>
       </div>
-
-      {/* Faixa inferior: selos + tagline */}
-      <div
-        className="w-full"
-        style={{ background: `${VERDE}f2`, borderTop: "2px solid rgba(255,255,255,.12)" }}
-      >
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <ul className="w-full sm:w-auto flex flex-wrap items-center justify-start gap-x-3 gap-y-2 md:gap-8">
-            {heroBadges.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-1.5">
-                <Icon className="w-4 h-4 md:w-5 md:h-5 text-white/90 flex-shrink-0" />
-                <span className="text-white font-semibold text-[10px] sm:text-xs md:text-sm tracking-wide md:tracking-widest uppercase whitespace-nowrap">
-                  {label}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <span className="text-white font-semibold italic text-sm md:text-base text-center">
-            {heroTagline}
-          </span>
-        </div>
-      </div>
-    </motion.div>
-  </section>
-)
-
-export default HeroSection
+    </section>
+  )
+}

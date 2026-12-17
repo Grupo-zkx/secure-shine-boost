@@ -26,13 +26,23 @@ const clientSegments = [
   },
   {
     image: "/assets/carroussel/loterica.jpg",
-    text: "Lotérica",
-    description: "Casas lotéricas e jogos",
+    text: "Casas Lotéricas",
+    description: "Especialistas no atendimento a casas lotéricas",
   },
   {
     image: "/assets/carroussel/farmacia.jpg",
     text: "Farmácia",
     description: "Redes de farmácias e drogarias",
+  },
+  {
+    image: "/assets/carroussel/corporativo.jpg",
+    text: "Mobilidade Urbana",
+    description: "Operações em trens, BRT e metrô",
+  },
+  {
+    image: "/assets/carroussel/varejo.jpg",
+    text: "Grandes Redes",
+    description: "Atendimento a redes comerciais, incluindo Lojas Americanas",
   },
   {
     image: "/assets/carroussel/supermercado.jpg",
@@ -42,10 +52,10 @@ const clientSegments = [
 ]
 
 const stats = [
-  { value: "600+", label: "Clientes Ativos" },
+  { value: "1.000+", label: "Clientes Atendidos" },
   { value: clientSegments.length + "+", label: "Segmentos Atendidos" },
-  { value: "20+", label: "Anos de Experiência" },
-  { value: "100%", label: "Segurança Garantida" },
+  { value: "2025", label: "Fundação da ZKX TV" },
+  { value: "RJ", label: "Atuação Regional" },
 ]
 
 export default function ClientsCarousel() {
@@ -75,8 +85,8 @@ export default function ClientsCarousel() {
             Principais Atuações
           </h2>
           <p className="text-lg text-[#556267] max-w-2xl mx-auto font-medium">
-            Atendemos diversos segmentos com soluções personalizadas, sempre
-            mantendo os mais altos padrões de segurança e confiabilidade.
+            Atendemos lotéricas, comércio, redes varejistas e operações de mobilidade urbana
+            com soluções personalizadas de transporte de valores.
           </p>
         </div>
 
