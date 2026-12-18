@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 
 export default function ContactSection() {
   return (
-    <section id="contato" className="bg-white py-18 md:py-24">
+    <section id="contato" className="bg-white py-16 md:py-24">
       <div className="container mx-auto max-w-[1240px] px-5 md:px-9">
         <div className="grid lg:grid-cols-[1fr_auto] gap-7 lg:gap-14 items-center border-t border-[#dce4dd] pt-14 md:pt-16">
           <div>
