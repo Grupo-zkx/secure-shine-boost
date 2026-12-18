@@ -64,16 +64,13 @@ export default function GrandesOperacoesSection() {
               a ZKX transporta valores com planejamento, atendimento próximo e responsabilidade.
             </p>
           </div>
-          <div className="lg:text-right">
-            <span className="block text-4xl md:text-5xl font-black text-[#1C5F1F]">+1.000</span>
-            <span className="text-[#54636d] uppercase text-xs tracking-widest font-bold">Clientes atendidos</span>
-          </div>
+
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
           {operacoes.map((item) => (
-            <article key={item.title} className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-[#e5ebe8]">
-              <div className="relative h-[230px] md:h-[250px] overflow-hidden bg-[#d9e4e3]">
+            <article key={item.title} className={`group relative rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow border border-[#e5ebe8] ${item.title === "Trens do Rio" ? "col-span-2 row-span-2" : "col-span-1"}`}>
+              <div className={`relative overflow-hidden bg-[#d9e4e3] ${item.title === "Trens do Rio" ? "h-[320px] md:h-[525px]" : "h-[155px] sm:h-[210px] md:h-[250px]"}`}>
                 <img
                   src={item.image}
                   alt={`Fotografia ilustrativa do segmento: ${item.title}`}
@@ -86,15 +83,15 @@ export default function GrandesOperacoesSection() {
                   {item.category}
                 </span>
               </div>
-              <div className="p-6 min-h-[158px]">
-                <h3 className="text-[#122a3b] font-extrabold text-xl leading-tight">{item.title}</h3>
-                <p className="text-[#54636d] text-sm leading-relaxed mt-3">{item.description}</p>
+              <div className="absolute bottom-0 left-0 right-0 pt-14 pb-5 px-4 md:px-6 bg-gradient-to-t from-[#081c19]/90 via-[#081c19]/55 to-transparent">
+                <h3 className="text-white font-extrabold text-sm sm:text-lg md:text-xl leading-tight">{item.title}</h3>
+                <p className="hidden sm:block text-white/85 text-xs md:text-sm leading-relaxed mt-1">{item.description}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-11 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <a href="/proposta" className="inline-flex items-center justify-center gap-2 rounded-md bg-[#1C5F1F] hover:bg-[#164C19] text-white px-7 py-3.5 font-bold text-sm uppercase tracking-wide transition-colors">
             Solicitar proposta <ArrowUpRight size={17} aria-hidden="true" />
           </a>
