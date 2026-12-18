@@ -29,7 +29,7 @@ export default function AboutSection() {
           </div>
         </div>
       </section>
-      <section className="bg-[#f6f8f6] py-15 md:py-20 border-y border-[#e6eae6]" aria-label="Nossos pilares">
+      <section className="bg-[#f6f8f6] py-16 md:py-20 border-y border-[#e6eae6]" aria-label="Nossos pilares">
         <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
           <h2 className="text-[#163128] text-2xl md:text-3xl font-semibold mb-9 md:mb-12">O que orienta nosso trabalho</h2>
           <div className="grid md:grid-cols-3 gap-8 md:gap-0">
