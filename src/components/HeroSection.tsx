@@ -3,16 +3,28 @@ import { Link } from "react-router-dom"
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
-      <div className="relative h-[550px] md:h-[660px]">
-        <img src="/assets/hero-frota.jpg" alt="Frota de carros-fortes da ZKX na sede" className="absolute inset-0 w-full h-full object-cover object-center" fetchPriority="high"/>
-        <div className="absolute inset-0" style={{background:"linear-gradient(90deg, rgba(7,25,23,.82) 0%, rgba(7,25,23,.60) 27%, rgba(7,25,23,.14) 60%, transparent 88%)"}}/>
-        <div className="relative h-full container max-w-[1240px] mx-auto px-6 md:px-9 flex items-center">
-          <div className="max-w-[540px] py-12">
-            <span className="text-[#d3e2d5] font-semibold text-[11px] tracking-[.22em] uppercase">ZKX · Transporte de Valores e Segurança</span>
-            <h1 className="mt-5 text-white font-semibold tracking-tight leading-[1.06] text-[35px] sm:text-[43px] md:text-[58px]">A segurança de uma grande operação. A atenção que seu negócio merece.</h1>
-            <p className="mt-6 text-white/90 text-base md:text-lg leading-relaxed max-w-[450px]">Transporte de valores com estrutura, planejamento e atendimento próximo no Rio de Janeiro.</p>
-            <Link to="/proposta" className="mt-8 inline-flex items-center gap-3 bg-[#1C5F1F] hover:bg-[#164C19] text-white text-sm font-semibold px-7 py-4 transition-colors">Solicitar proposta <ArrowUpRight size={18} aria-hidden="true"/></Link>
+    <section id="home" className="relative -mt-[82px] overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
+      <div className="relative h-[580px] md:h-[670px]">
+        <img src="/assets/hero-frota.jpg"
+          alt="Frota de carros-fortes ZKX na sede da empresa"
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(5,25,23,.70) 0%, rgba(5,25,23,.48) 25%, rgba(5,25,23,.08) 60%, transparent 88%)" }} />
+        <div className="relative h-full container max-w-[1240px] mx-auto px-6 md:px-9 flex items-center pt-[82px]">
+          <div className="max-w-[410px] md:max-w-[460px] pb-2 md:pb-7">
+            <span className="block text-white/85 font-semibold text-[10px] md:text-[11px] tracking-[.24em] uppercase">
+              ZKX · Transporte de Valores
+            </span>
+            <div className="w-11 h-[2px] bg-[#6cad67] mt-4" aria-hidden="true"/>
+            <h1 className="mt-5 text-white font-semibold tracking-tight leading-[1.12] text-[33px] sm:text-[38px] md:text-[45px]">
+              Segurança para o seu negócio.
+            </h1>
+            <p className="mt-5 text-white/90 text-sm md:text-[16px] leading-[1.75] max-w-[365px]">
+              Transporte de valores com planejamento, pontualidade e atendimento próximo.
+            </p>
+            <Link to="/proposta" className="mt-7 inline-flex items-center gap-3 bg-[#1C5F1F] hover:bg-[#164C19] text-white text-xs md:text-sm font-semibold px-6 py-3.5 transition-colors">
+              Solicitar proposta <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>
