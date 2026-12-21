@@ -22,6 +22,12 @@ export default function HeroSection() {
             <p className="mt-4 text-white/90 text-[13px] md:text-[14px] leading-[1.65] max-w-[315px]">
               Transporte de valores com planejamento, pontualidade e atendimento próximo.
             </p>
+            <div className="mt-5 flex items-center gap-2.5">
+              <span className="w-6 h-[2px] bg-[#8fc58d]" aria-hidden="true" />
+              <span className="font-semibold uppercase tracking-[.12em] text-[10px] sm:text-[11px] text-white">
+                Quem é daqui, atende melhor!
+              </span>
+            </div>
             <Link to="/proposta" className="mt-5 inline-flex items-center gap-2.5 bg-[#1C5F1F] hover:bg-[#164C19] text-white text-xs md:text-[13px] font-semibold px-5 py-3 transition-colors">
               Solicitar proposta <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
