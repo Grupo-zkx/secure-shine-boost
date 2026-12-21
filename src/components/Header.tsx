@@ -70,7 +70,7 @@ export default function Header() {
           className="shrink-0 flex items-center justify-center transition-colors"
           aria-label="ZKX — voltar ao início">
           <img src="/assets/logo/logo_zkx_horizontal.png" alt="ZKX Transporte de Valores e Segurança"
-            className="h-auto w-[175px] sm:w-[205px] lg:w-[235px] max-h-[37px] object-contain" />
+            className="h-auto w-[195px] sm:w-[225px] lg:w-[255px] xl:w-[290px] max-h-[45px] object-contain" />
         </Link>
 
         <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-1 ml-auto">
