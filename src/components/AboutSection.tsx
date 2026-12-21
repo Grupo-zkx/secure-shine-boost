@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Handshake, Truck, Lightbulb, LockKeyhole, Trophy } from "lucide-react"
 import { Link } from "react-router-dom"
 
 /** A trajetória do fundador é anterior à constituição da transportadora, em 2025. */
@@ -8,8 +8,18 @@ const milestones = [
   { label: "UM NOVO CAPÍTULO", title: "Nasce a ZKX, em 2025", text: "A experiência de quem conhece o cliente por dentro se transforma em uma transportadora de valores com estrutura, planejamento e atendimento próximo." },
 ]
 
+
+const pillars = [
+  { icon: Handshake, title: "COMPROMISSO COM O CLIENTE", description: "Atendimento próximo, transparente e atento às necessidades de cada operação." },
+  { icon: Truck, title: "EFICIÊNCIA OPERACIONAL", description: "Frota blindada, planejamento de rotas e processos organizados." },
+  { icon: Lightbulb, title: "INOVAÇÃO CONSTANTE", description: "Aprimoramento contínuo das soluções para acompanhar as necessidades dos clientes." },
+  { icon: LockKeyhole, title: "SEGURANÇA TOTAL", description: "Procedimentos rigorosos no recolhimento e transporte de valores." },
+  { icon: Trophy, title: "INTEGRIDADE E CREDIBILIDADE", description: "Experiência empresarial e compromisso com a confiança conquistada junto aos clientes." },
+]
+
 export default function AboutSection() {
   return (
+    <>
     <section id="sobre" className="bg-white py-20 md:py-28" aria-label="Nossa história e trajetória">
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
         <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-20">
@@ -50,5 +60,21 @@ export default function AboutSection() {
         </div>
       </div>
     </section>
+
+    <section id="pilares" className="bg-white border-t border-[#e9ede9] py-16 md:py-20" aria-label="Nossos pilares">
+      <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
+        <h2 className="text-center text-[#1C5F1F] font-semibold text-2xl md:text-[30px] uppercase tracking-tight mb-12 md:mb-14">Nossos Pilares</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-8 lg:gap-6">
+          {pillars.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="text-center flex flex-col items-center">
+              <Icon className="w-12 h-12 md:w-14 md:h-14 text-[#0871bc] mb-6" strokeWidth={2.2} aria-hidden="true" />
+              <h3 className="text-[#1C5F1F] font-bold uppercase text-sm md:text-base leading-snug max-w-[190px] min-h-[44px]">{title}</h3>
+              <p className="text-[#54645a] mt-3 text-sm leading-relaxed max-w-[210px]">{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   )
 }
