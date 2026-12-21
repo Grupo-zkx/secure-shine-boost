@@ -2,11 +2,9 @@ import { useEffect } from "react"
 import { useLocation } from "react-router-dom"
 
 import HeroSection from "@/components/HeroSection"
-import AboutSection from "@/components/AboutSection"
 import LotericasSection from "@/components/LotericasSection"
 import GrandesOperacoesSection from "@/components/GrandesOperacoesSection"
 import ContactSection from "@/components/ContactSection"
-import SolucoesHomeSection from "@/components/SolucoesHomeSection"
 
 const Index = () => {
   const location = useLocation()
@@ -27,10 +25,8 @@ const Index = () => {
     <div className="min-h-screen bg-white">
       <main className="w-full flex flex-col">
         <HeroSection />
-        <SolucoesHomeSection />
-        <GrandesOperacoesSection />
         <LotericasSection />
-        <AboutSection />
+        <GrandesOperacoesSection />
         <ContactSection />
       </main>
     </div>
