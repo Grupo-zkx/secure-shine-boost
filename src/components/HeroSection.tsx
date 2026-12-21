@@ -4,13 +4,13 @@ import { Link } from "react-router-dom"
 export default function HeroSection() {
   return (
     <section id="home" className="relative overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
-      <div className="relative h-[580px] md:h-[670px]">
+      <div className="relative min-h-[580px] md:min-h-0 md:aspect-[1600/1109]">
         <img src="/assets/hero-frota.jpg"
           alt="Frota de carros-fortes ZKX na sede da empresa"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center" />
+          className="absolute inset-0 w-full h-full object-cover md:object-contain object-center" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(5,25,23,.70) 0%, rgba(5,25,23,.48) 25%, rgba(5,25,23,.08) 60%, transparent 88%)" }} />
-        <div className="relative h-full container max-w-[1240px] mx-auto px-6 md:px-9 flex items-center pt-[82px]">
+        <div className="relative min-h-[580px] md:min-h-0 md:h-full container max-w-[1240px] mx-auto px-6 md:px-9 flex items-center pt-[82px]">
           <div className="max-w-[410px] md:max-w-[460px] pb-2 md:pb-7">
             <span className="block text-white/85 font-semibold text-[10px] md:text-[11px] tracking-[.24em] uppercase">
               ZKX · Transporte de Valores
