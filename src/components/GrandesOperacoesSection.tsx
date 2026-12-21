@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 /** Setores que podem demandar transporte de valores. Imagens representativas, não registros de contratos. */
@@ -86,7 +86,7 @@ export default function GrandesOperacoesSection() {
 
         <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setPaused(false) }}>
-          <div ref={trackRef} className="flex overflow-x-auto gap-4 md:gap-5 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          <div ref={trackRef} className="relative flex overflow-x-auto gap-4 md:gap-5 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="region" aria-roledescription="carrossel" aria-label="Setores atendidos pela ZKX">
             {sectors.map((sector) => (
               <article key={sector.title} data-sector-card
