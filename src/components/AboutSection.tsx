@@ -36,47 +36,46 @@ const pillars = [
 export default function AboutSection() {
   return (
     <>
-    <section id="sobre" className="relative isolate overflow-hidden bg-white py-20 md:py-28" aria-label="Sobre o Grupo ZKX e nossa trajetória">
-      <img
-        src="/assets/logo/grupo_zkx.svg"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 z-0 w-[480px] md:w-[780px] lg:w-[980px] max-w-none opacity-[0.12]"
-      />
-      <div className="container relative z-10 max-w-[1150px] mx-auto px-5 md:px-9">
-        <div className="max-w-[900px]">
-          <span className="uppercase text-[#1C5F1F] tracking-[.21em] text-[11px] font-bold">Sobre o Grupo ZKX</span>
-          <h2 className="text-[#142b20] text-[32px] sm:text-[42px] md:text-[47px] tracking-tight leading-[1.15] font-semibold mt-5">
-            Uma história construída com experiência, visão e confiança.
+    <section id="sobre" className="relative isolate overflow-hidden bg-white py-16 md:py-24" aria-label="Sobre o Grupo ZKX e nossa trajetória">
+      {/* Marca d'água original da ZKX, centralizada e acima da história */}
+      <img src="/assets/logo/grupo_zkx.svg" alt="" aria-hidden="true"
+        className="pointer-events-none select-none absolute left-1/2 top-[5%] md:top-[3%] -translate-x-1/2 z-0 w-[450px] sm:w-[620px] lg:w-[850px] max-w-none opacity-[0.13]" />
+      <div className="container relative z-10 max-w-[1230px] mx-auto px-5 md:px-9">
+        <div className="max-w-[1120px]">
+          <span className="block uppercase text-[#1C5F1F] tracking-[.21em] text-[11px] font-bold">Sobre o Grupo ZKX</span>
+          <span className="block w-14 h-[3px] bg-[#1C5F1F] mt-4" aria-hidden="true" />
+          <h2 className="text-[#102d1c] text-[32px] sm:text-[40px] lg:text-[49px] tracking-tight leading-[1.16] font-bold mt-8 max-w-[1120px]">
+            Uma história de empreendedorismo que deu origem a uma nova forma de atender.
           </h2>
-          <span className="block w-16 h-[3px] bg-[#1C5F1F] mt-7" aria-hidden="true"/>
-          <p className="text-[#4e6055] text-base md:text-lg leading-[1.85] mt-8">
-            Com mais de <strong className="text-[#203a29]">20 anos de experiência em diferentes segmentos</strong> — loterias, farmácias, construção civil e serviços —, o Grupo ZKX construiu sua história com credibilidade, inovação e compromisso com a excelência.
+          <p className="text-[#26392d] text-base md:text-[18px] leading-[1.75] mt-6 max-w-[1120px]">
+            Com mais de <strong>20 anos de experiência empresarial</strong> em diferentes segmentos — loterias, farmácias, construção civil e serviços —, o Grupo ZKX construiu sua história com credibilidade, inovação e compromisso com a excelência.
           </p>
-          <p className="text-[#4e6055] text-base md:text-lg leading-[1.85] mt-5">
-            A partir dessa base sólida, surgiu a <strong className="text-[#203a29]">ZKX Transporte de Valores e Segurança</strong>, fundada em 2025 para oferecer eficiência, confiabilidade e inovação em um setor essencial ao mercado do Rio de Janeiro.
+          <p className="text-[#26392d] text-base md:text-[18px] leading-[1.75] mt-3 max-w-[1120px]">
+            A partir dessa base sólida, surgiu a <strong>ZKX Transporte de Valores e Segurança</strong>, fundada em 2025 para oferecer eficiência, confiabilidade e inovação em um setor essencial ao mercado do Rio de Janeiro.
           </p>
         </div>
 
-        <div className="mt-12 md:mt-16 space-y-10 md:space-y-12 max-w-[1010px]">
-          {milestones.map((item) => (
-            <article key={item.title} className="border-t border-[#e0e9e1] pt-7 md:pt-8">
-              <span className="uppercase text-[#1C5F1F] tracking-[.15em] font-bold text-[10px] md:text-[11px]">{item.label}</span>
-              <h3 className="text-[#193626] font-semibold text-[22px] md:text-[28px] tracking-tight leading-snug mt-3">{item.title}</h3>
-              <p className="text-[#58685e] leading-[1.9] text-base md:text-lg mt-3 max-w-[1000px]">{item.text}</p>
-            </article>
-          ))}
-        </div>
+        <div className="mt-10 md:mt-12 space-y-10 md:space-y-11 max-w-[1130px]">
+          <article className="relative">
+            <h3 className="text-[#142f1b] text-[25px] md:text-[32px] font-bold tracking-tight leading-tight border-l-[4px] border-[#1C5F1F] pl-5">Nossa História</h3>
+            <div className="pl-0 md:pl-5 mt-4 space-y-3 text-[#26372c] text-base md:text-[17px] leading-[1.8]">
+              <p>A trajetória do Grupo ZKX começou com a inspiração de seu fundador, que iniciou a vida profissional no setor bancário, onde desenvolveu um profundo entendimento sobre responsabilidade, compromisso e organização.</p>
+              <p>Com trabalho e visão estratégica, tornou-se referência no setor lotérico, chegando a administrar mais de <strong>33 casas lotéricas</strong> no Rio de Janeiro. Sua trajetória recebeu duas condecorações da Caixa Econômica Federal, com reconhecimento como maior empresário lotérico do Brasil.</p>
+              <p>Ao longo dos anos, o Grupo diversificou seus negócios, investindo em farmácias, construção civil, incorporação imobiliária e serviços, sempre valorizando qualidade, solidez e inovação.</p>
+            </div>
+          </article>
 
-        <div className="mt-14 md:mt-16 bg-[#f4f8f4]/90 border-l-[3px] border-[#1C5F1F] px-6 md:px-9 py-7 md:py-9 max-w-[1010px]">
-          <span className="text-[#1C5F1F] text-[11px] font-bold uppercase tracking-[.16em]">Nossa essência</span>
-          <p className="text-[#20392a] font-medium text-lg md:text-[22px] leading-relaxed mt-3">
-            Conhecemos os desafios de quem movimenta valores porque nossa história começou do outro lado da operação: como empresários e clientes.
-          </p>
-          <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-6 hover:underline">
-            Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </Link>
+          <article className="relative">
+            <h3 className="text-[#142f1b] text-[25px] md:text-[32px] font-bold tracking-tight leading-tight border-l-[4px] border-[#1C5F1F] pl-5">O nascimento da ZKX Transporte de Valores e Segurança</h3>
+            <div className="pl-0 md:pl-5 mt-4 space-y-3 text-[#26372c] text-base md:text-[17px] leading-[1.8]">
+              <p>A ZKX nasceu da união entre experiência empresarial e conhecimento das necessidades de quem movimenta valores. A percepção de uma oportunidade no mercado do Rio de Janeiro motivou a criação de uma transportadora com alto padrão de eficiência, confiabilidade e segurança.</p>
+              <p>Assim surgiu a ZKX: com DNA empreendedor, visão estratégica e compromisso com a excelência, preparada para atender às demandas de um mercado exigente e em constante transformação.</p>
+            </div>
+          </article>
         </div>
+        <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-9 hover:underline">
+          Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true"/>
+        </Link>
       </div>
     </section>
 
