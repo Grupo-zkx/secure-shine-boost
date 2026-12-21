@@ -8,9 +8,9 @@ const sectors = [
   { title: "Supermercados", description: "Recolhimento planejado para o varejo alimentar.", image: "/assets/carroussel/supermercado.jpg" },
   { title: "Postos de combustíveis", description: "Transporte de numerário com programação de coletas.", image: "/assets/carroussel/rede_combustivel.jpg" },
   { title: "Trens e ferrovias", description: "Operações de valores em sistemas ferroviários.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
-  { title: "BRT e transporte urbano", description: "Atendimento a operações de transporte coletivo.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960" },
+  { title: "BRT e transporte urbano", description: "Atendimento a operações de transporte coletivo.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Marcopolo_Viale_Express_da_Mobi-Rio_parado_no_Terminal_Gentileza_no_Caju%2C_bairro_do_Rio_de_Janeiro.jpg?width=960" },
   { title: "Metrô", description: "Soluções para a rotina de estações e linhas metroviárias.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960" },
-  { title: "Farmácias e drogarias", description: "Coletas para lojas e redes do setor farmacêutico.", image: "/assets/carroussel/varejo.jpg" },
+  { title: "Farmácias e drogarias", description: "Coletas para lojas e redes do setor farmacêutico.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Drogarias_Pacheco_em_Copacabana.jpg?width=960" },
   { title: "Lojas e redes comerciais", description: "Atendimento a unidades e redes com diferentes necessidades.", image: "/assets/carroussel/varejo.jpg" },
   { title: "Padarias e comércio local", description: "Planejamento de recolhimentos conforme a rotina de cada negócio.", image: "/assets/carroussel/supermercado.jpg" },
 ]
@@ -64,6 +64,33 @@ export default function GrandesOperacoesSection() {
   return (
     <section id="atuacao" className="bg-white py-16 md:py-24" aria-label="Nossa atuação">
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
+
+        <div className="relative overflow-hidden rounded-2xl bg-[#1C5F1F] shadow-[0_18px_55px_rgba(28,95,31,.18)] mb-14 md:mb-16">
+          <div className="absolute -top-24 right-[-95px] h-[280px] w-[280px] rounded-full border-[55px] border-white/5 pointer-events-none" aria-hidden="true"/>
+          <div className="absolute -bottom-20 left-[17%] h-[210px] w-[210px] rounded-full border-[40px] border-white/5 pointer-events-none" aria-hidden="true"/>
+          <div className="relative px-6 py-9 md:px-12 md:py-11">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-white/20 pb-7 mb-8">
+              <div>
+                <span className="block text-white/75 uppercase tracking-[.22em] text-[10px] md:text-xs font-bold">A dimensão da nossa operação</span>
+                <h3 className="text-white text-2xl md:text-3xl font-semibold tracking-tight mt-2">Confiança construída em cada atendimento.</h3>
+              </div>
+              <span className="text-white/85 text-sm leading-relaxed md:max-w-[260px]">A estrutura da ZKX e a experiência empresarial de quem conhece o mercado.</span>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-9 gap-x-4">
+              {[
+                {value:"1.000+",label:"Clientes atendidos"},
+                {value:"9",label:"Setores apresentados"},
+                {value:"20+",label:"Anos de trajetória do fundador"},
+                {value:"RJ",label:"Atuação no Rio de Janeiro"},
+              ].map((item,index)=>(
+                <div key={item.label} className={`relative ${index > 0 ? "lg:border-l lg:border-white/20 lg:pl-7" : ""}`}>
+                  <strong className="block text-white text-[38px] sm:text-[44px] md:text-[50px] leading-none font-semibold tracking-tight">{item.value}</strong>
+                  <span className="block text-white/85 uppercase text-[10px] sm:text-[11px] tracking-[.12em] font-semibold mt-3 leading-snug">{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
           <div>
             <span className="text-[#1C5F1F] text-[11px] font-bold tracking-[.22em] uppercase">Segmentos de atendimento</span>
