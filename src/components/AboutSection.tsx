@@ -1,48 +1,54 @@
-import { Clock3, ShieldCheck, Handshake } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
+import { Link } from "react-router-dom"
 
-const values = [
-  { icon: ShieldCheck, name: "Segurança operacional", description: "Planejamento e procedimentos adequados a cada operação." },
-  { icon: Clock3, name: "Pontualidade", description: "Organização de coletas e respeito aos horários combinados." },
-  { icon: Handshake, name: "Compromisso", description: "Atendimento próximo e respeito à confiança de cada cliente." },
+/** A trajetória do fundador é anterior à constituição da transportadora, em 2025. */
+const milestones = [
+  { label: "A ORIGEM", title: "Experiência no setor bancário", text: "A trajetória empresarial começa com o conhecimento do sistema financeiro e das necessidades de quem movimenta valores." },
+  { label: "O CONHECIMENTO", title: "Mais de 33 casas lotéricas", text: "A atuação à frente de uma ampla rede de lotéricas no Rio de Janeiro trouxe uma visão prática das rotinas, dos desafios e da importância de cada coleta." },
+  { label: "UM NOVO CAPÍTULO", title: "Nasce a ZKX, em 2025", text: "A experiência de quem conhece o cliente por dentro se transforma em uma transportadora de valores com estrutura, planejamento e atendimento próximo." },
 ]
 
 export default function AboutSection() {
   return (
-    <>
-      <section id="sobre" className="bg-white py-20 md:py-28">
-        <div className="container max-w-[1240px] mx-auto px-5 md:px-9 grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20 items-center">
-          <div className="relative h-[330px] sm:h-[430px] lg:h-[470px] overflow-hidden bg-[#e4e9e5]">
-            <img src="/assets/hero-frota.jpg" loading="lazy" alt="Frota ZKX na sede" className="h-full w-full object-cover object-center" />
-          </div>
-          <div>
-            <span className="text-[#1C5F1F] text-[11px] font-semibold tracking-[.2em] uppercase">Sobre a ZKX</span>
-            <h2 className="text-[#152f27] text-3xl md:text-[43px] font-semibold tracking-tight leading-[1.16] mt-4">
-              Uma nova empresa. Experiência construída ao longo de décadas.
+    <section id="sobre" className="bg-white py-20 md:py-28" aria-label="Nossa história e trajetória">
+      <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
+        <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-20">
+          <div className="lg:sticky lg:top-28 self-start">
+            <span className="uppercase text-[#1C5F1F] tracking-[.2em] text-[11px] font-semibold">Nossa trajetória</span>
+            <h2 className="text-[#142b20] text-[36px] sm:text-[45px] lg:text-[54px] tracking-tight leading-[1.08] font-semibold mt-5">
+              A ZKX nasceu de quem conhece o valor da confiança.
             </h2>
-            <div className="h-[2px] w-14 bg-[#1C5F1F] mt-7 mb-7" aria-hidden="true" />
-            <p className="text-[#637168] leading-[1.85] text-base md:text-lg">
-              Fundada em 2025, a ZKX Transporte de Valores e Segurança reúne estrutura operacional e a experiência empresarial de seu fundador, com trajetória no setor bancário e na gestão de casas lotéricas.
+            <div className="w-14 h-[2px] bg-[#1C5F1F] mt-8" aria-hidden="true" />
+            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-7">
+              Antes de transportar valores, aprendemos a entender a realidade de quem depende deles todos os dias.
             </p>
-            <p className="text-[#637168] leading-[1.85] mt-4 text-base md:text-lg">
-              Nossa atuação é dedicada ao transporte e recolhimento de numerário para empresas no Rio de Janeiro.
+            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-4">
+              Esse conhecimento é a origem da ZKX: uma empresa fundada em 2025, que combina experiência empresarial anterior com uma operação dedicada ao presente e ao futuro dos nossos clientes.
             </p>
+            <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-8 hover:underline">
+              Conheça nossa forma de atender <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
-        </div>
-      </section>
-      <section className="bg-[#f6f8f6] py-16 md:py-20 border-y border-[#e6eae6]" aria-label="Nossos pilares">
-        <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-          <h2 className="text-[#163128] text-2xl md:text-3xl font-semibold mb-9 md:mb-12">O que orienta nosso trabalho</h2>
-          <div className="grid md:grid-cols-3 gap-8 md:gap-0">
-            {values.map(({icon: Icon,name,description},index)=>(
-              <div key={name} className={`md:px-8 ${index===0 ? "md:pl-0" : "md:border-l md:border-[#d8dfd9]"}`}>
-                <Icon className="w-7 h-7 text-[#1C5F1F]" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="text-[#172f25] text-lg font-semibold mt-5">{name}</h3>
-                <p className="text-[#6c7870] text-sm md:text-base leading-relaxed mt-2">{description}</p>
-              </div>
+
+          <div className="relative border-l border-[#d6dfd8] ml-2 lg:ml-4 pl-7 sm:pl-10 md:pl-14">
+            {milestones.map((item, index) => (
+              <article key={item.title} className={`relative ${index === milestones.length - 1 ? "pb-0" : "pb-12 md:pb-16"}`}>
+                <span className="absolute -left-[34px] sm:-left-[46px] md:-left-[62px] top-[7px] w-3.5 h-3.5 rounded-full border-[3px] border-white bg-[#1C5F1F] ring-1 ring-[#1C5F1F]" aria-hidden="true" />
+                <span className="text-[#1C5F1F] tracking-[.19em] font-bold text-[10px]">{item.label}</span>
+                <h3 className="text-[#163226] mt-3 text-xl sm:text-2xl md:text-[28px] font-semibold leading-tight">{item.title}</h3>
+                <p className="text-[#617168] leading-[1.8] text-sm sm:text-base mt-4 max-w-[520px]">{item.text}</p>
+              </article>
             ))}
           </div>
         </div>
-      </section>
-    </>
+
+        <div className="mt-16 md:mt-24 border-y border-[#dce5dd] py-8 md:py-10 grid md:grid-cols-[1fr_2fr] gap-4 md:gap-8 items-center">
+          <span className="text-[#1C5F1F] text-[11px] font-semibold uppercase tracking-[.2em]">O que essa história significa para você?</span>
+          <p className="text-[#20392a] font-medium text-lg md:text-[24px] leading-relaxed tracking-tight">
+            Uma transportadora que entende a responsabilidade de cada recolhimento — e a importância de cada cliente.
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }
