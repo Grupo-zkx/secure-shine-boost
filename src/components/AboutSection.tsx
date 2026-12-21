@@ -41,7 +41,7 @@ export default function AboutSection() {
         src="/assets/logo/grupo_zkx.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-[360px] md:w-[600px] lg:w-[760px] max-w-none opacity-[0.055]"
+        className="pointer-events-none select-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 z-0 w-[480px] md:w-[780px] lg:w-[980px] max-w-none opacity-[0.12]"
       />
       <div className="container relative z-10 max-w-[1150px] mx-auto px-5 md:px-9">
         <div className="max-w-[900px]">
