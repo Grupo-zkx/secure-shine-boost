@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 
 export default function HeroSection() {
   return (
-    <section id="home" className="relative -mt-[82px] overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
+    <section id="home" className="relative overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
       <div className="relative h-[580px] md:h-[670px]">
         <img src="/assets/hero-frota.jpg"
           alt="Frota de carros-fortes ZKX na sede da empresa"
