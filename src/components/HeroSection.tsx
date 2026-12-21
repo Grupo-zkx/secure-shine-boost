@@ -24,8 +24,8 @@ export default function HeroSection() {
           </div>
         </div>
         <div className="absolute bottom-0 inset-x-0 z-10 pointer-events-none">
-          <div className="h-28 bg-gradient-to-t from-[#071f14]/70 to-transparent" aria-hidden="true" />
-          <p className="absolute bottom-5 md:bottom-7 inset-x-0 px-5 text-center text-white text-[18px] sm:text-[21px] md:text-[25px] font-semibold italic tracking-tight drop-shadow-[0_2px_8px_rgba(0,0,0,.75)]">
+          <div className="h-16 bg-gradient-to-t from-[#071f14]/55 to-transparent" aria-hidden="true" />
+          <p className="absolute bottom-2.5 md:bottom-3 left-4 sm:left-6 md:left-7 right-auto max-w-[80%] text-left text-white text-[11px] sm:text-[12px] md:text-[13px] font-semibold italic tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,.75)]">
             Quem é daqui, atende melhor!
           </p>
         </div>
