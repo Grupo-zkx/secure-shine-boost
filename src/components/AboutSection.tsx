@@ -36,43 +36,46 @@ const pillars = [
 export default function AboutSection() {
   return (
     <>
-    <section id="sobre" className="bg-white py-20 md:py-28" aria-label="Nossa história e trajetória">
-      <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-        <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-20">
-          <div className="lg:sticky lg:top-28 self-start">
-            <span className="uppercase text-[#1C5F1F] tracking-[.2em] text-[11px] font-semibold">Sobre o Grupo ZKX</span>
-            <h2 className="text-[#142b20] text-[34px] sm:text-[44px] lg:text-[49px] tracking-tight leading-[1.1] font-semibold mt-5">
-              Uma história de empreendedorismo que deu origem a uma nova forma de atender.
-            </h2>
-            <div className="w-14 h-[2px] bg-[#1C5F1F] mt-7" aria-hidden="true" />
-            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-6">
-              Com mais de <strong className="text-[#203a29] font-semibold">20 anos de experiência empresarial</strong> em loterias, farmácias, construção civil e serviços, o Grupo ZKX construiu sua história com visão empreendedora, credibilidade e compromisso com a excelência.
-            </p>
-            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-4">
-              Dessa base nasce a <strong className="text-[#203a29] font-semibold">ZKX Transporte de Valores e Segurança</strong>, fundada em 2025 para unir conhecimento do cliente, estrutura operacional e inovação em um serviço essencial ao mercado do Rio de Janeiro.
-            </p>
-            <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-7 hover:underline">
-              Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="relative border-l border-[#d6dfd8] ml-2 lg:ml-4 pl-7 sm:pl-10 md:pl-14">
-            {milestones.map((item, index) => (
-              <article key={item.title} className={`relative ${index === milestones.length - 1 ? "pb-0" : "pb-12 md:pb-16"}`}>
-                <span className="absolute -left-[34px] sm:-left-[46px] md:-left-[62px] top-[7px] w-3.5 h-3.5 rounded-full border-[3px] border-white bg-[#1C5F1F] ring-1 ring-[#1C5F1F]" aria-hidden="true" />
-                <span className="text-[#1C5F1F] tracking-[.19em] font-bold text-[10px]">{item.label}</span>
-                <h3 className="text-[#163226] mt-3 text-xl sm:text-2xl md:text-[28px] font-semibold leading-tight">{item.title}</h3>
-                <p className="text-[#617168] leading-[1.8] text-sm sm:text-base mt-4 max-w-[520px]">{item.text}</p>
-              </article>
-            ))}
-          </div>
+    <section id="sobre" className="relative isolate overflow-hidden bg-white py-20 md:py-28" aria-label="Sobre o Grupo ZKX e nossa trajetória">
+      <img
+        src="/assets/logo/grupo_zkx.svg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute right-[-9%] top-[14%] z-0 w-[380px] md:w-[620px] lg:w-[760px] opacity-[0.055]"
+      />
+      <div className="container relative z-10 max-w-[1150px] mx-auto px-5 md:px-9">
+        <div className="max-w-[900px]">
+          <span className="uppercase text-[#1C5F1F] tracking-[.21em] text-[11px] font-bold">Sobre o Grupo ZKX</span>
+          <h2 className="text-[#142b20] text-[32px] sm:text-[42px] md:text-[47px] tracking-tight leading-[1.15] font-semibold mt-5">
+            Uma história construída com experiência, visão e confiança.
+          </h2>
+          <span className="block w-16 h-[3px] bg-[#1C5F1F] mt-7" aria-hidden="true"/>
+          <p className="text-[#4e6055] text-base md:text-lg leading-[1.85] mt-8">
+            Com mais de <strong className="text-[#203a29]">20 anos de experiência em diferentes segmentos</strong> — loterias, farmácias, construção civil e serviços —, o Grupo ZKX construiu sua história com credibilidade, inovação e compromisso com a excelência.
+          </p>
+          <p className="text-[#4e6055] text-base md:text-lg leading-[1.85] mt-5">
+            A partir dessa base sólida, surgiu a <strong className="text-[#203a29]">ZKX Transporte de Valores e Segurança</strong>, fundada em 2025 para oferecer eficiência, confiabilidade e inovação em um setor essencial ao mercado do Rio de Janeiro.
+          </p>
         </div>
 
-        <div className="mt-14 md:mt-20 bg-[#f4f8f4] border-l-[3px] border-[#1C5F1F] px-6 md:px-10 py-8 md:py-10 grid md:grid-cols-[1fr_2fr] gap-4 md:gap-8 items-center">
-          <span className="text-[#1C5F1F] text-[11px] font-semibold uppercase tracking-[.2em]">Experiência que faz a diferença</span>
-          <p className="text-[#20392a] font-medium text-lg md:text-[23px] leading-relaxed tracking-tight">
+        <div className="mt-12 md:mt-16 space-y-10 md:space-y-12 max-w-[1010px]">
+          {milestones.map((item) => (
+            <article key={item.title} className="border-t border-[#e0e9e1] pt-7 md:pt-8">
+              <span className="uppercase text-[#1C5F1F] tracking-[.15em] font-bold text-[10px] md:text-[11px]">{item.label}</span>
+              <h3 className="text-[#193626] font-semibold text-[22px] md:text-[28px] tracking-tight leading-snug mt-3">{item.title}</h3>
+              <p className="text-[#58685e] leading-[1.9] text-base md:text-lg mt-3 max-w-[1000px]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-14 md:mt-16 bg-[#f4f8f4]/90 border-l-[3px] border-[#1C5F1F] px-6 md:px-9 py-7 md:py-9 max-w-[1010px]">
+          <span className="text-[#1C5F1F] text-[11px] font-bold uppercase tracking-[.16em]">Nossa essência</span>
+          <p className="text-[#20392a] font-medium text-lg md:text-[22px] leading-relaxed mt-3">
             Conhecemos os desafios de quem movimenta valores porque nossa história começou do outro lado da operação: como empresários e clientes.
           </p>
+          <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-6 hover:underline">
+            Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
