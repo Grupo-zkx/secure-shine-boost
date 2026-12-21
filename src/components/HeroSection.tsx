@@ -10,8 +10,8 @@ export default function HeroSection() {
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover md:object-contain object-center" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(5,25,23,.70) 0%, rgba(5,25,23,.48) 25%, rgba(5,25,23,.08) 60%, transparent 88%)" }} />
-        <div className="relative min-h-[580px] md:min-h-0 md:h-full container max-w-[1440px] mx-auto px-4 sm:px-6 md:px-7 flex items-center pt-[70px]">
-          <div className="max-w-[345px] md:max-w-[380px] pb-2 md:pb-7">
+        <div className="relative min-h-[580px] md:min-h-0 md:h-full container max-w-[1440px] mx-auto px-4 sm:px-6 md:px-7 flex items-start pt-[113px] md:pt-[122px]">
+          <div className="max-w-[330px] md:max-w-[370px] pb-2 md:pb-7">
             <span className="block text-white/85 font-semibold text-[9px] md:text-[10px] tracking-[.18em] uppercase">
               ZKX · Transporte de Valores
             </span>
