@@ -61,13 +61,13 @@ export default function Header() {
   return (
     <header
       className={`${isHome ? "fixed" : "sticky"} top-0 left-0 z-50 w-full transition-[background-color,box-shadow,border-color] duration-300 ${floating
-        ? "bg-[#091c17]/20 border-b border-white/20"
+        ? "bg-[#102d21]/20 backdrop-blur-[2px]"
         : "bg-white/95 backdrop-blur-xl border-b border-[#e4eae5] shadow-[0_5px_24px_rgba(14,44,25,.07)]"}`}
       aria-label="Cabeçalho principal"
     >
       <nav className="container max-w-[1440px] mx-auto flex h-[82px] items-center justify-between gap-4 px-5 md:px-7 lg:px-9">
         <Link to="/" onClick={() => setMobileOpen(false)}
-          className={`shrink-0 flex items-center justify-center rounded-sm px-3 py-2 transition-colors ${floating ? "bg-white/90 backdrop-blur-sm shadow-[0_4px_18px_rgba(0,0,0,.1)]" : "bg-transparent"}`}
+          className="shrink-0 flex items-center justify-center transition-colors"
           aria-label="ZKX — voltar ao início">
           <img src="/assets/logo/logo_zkx_horizontal.png" alt="ZKX Transporte de Valores e Segurança"
             className="h-auto w-[190px] sm:w-[220px] lg:w-[260px] max-h-[42px] object-contain" />
