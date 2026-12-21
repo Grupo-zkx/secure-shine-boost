@@ -61,15 +61,26 @@ export default function AboutSection() {
       </div>
     </section>
 
-    <section id="pilares" className="bg-white border-t border-[#e9ede9] py-16 md:py-20" aria-label="Nossos pilares">
+    <section id="pilares" className="relative bg-[#f5f8f5] py-20 md:py-28 overflow-hidden" aria-label="Nossos pilares">
+      <div className="absolute top-0 inset-x-0 h-px bg-[#dfe7df]" aria-hidden="true" />
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-        <h2 className="text-center text-[#1C5F1F] font-semibold text-2xl md:text-[30px] uppercase tracking-tight mb-12 md:mb-14">Nossos Pilares</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-8 lg:gap-6">
-          {pillars.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="text-center flex flex-col items-center">
-              <Icon className="w-12 h-12 md:w-14 md:h-14 text-[#0871bc] mb-6" strokeWidth={2.2} aria-hidden="true" />
-              <h3 className="text-[#1C5F1F] font-bold uppercase text-sm md:text-base leading-snug max-w-[190px] min-h-[44px]">{title}</h3>
-              <p className="text-[#54645a] mt-3 text-sm leading-relaxed max-w-[210px]">{description}</p>
+        <div className="max-w-[640px] mx-auto text-center mb-12 md:mb-16">
+          <span className="uppercase text-[#1C5F1F] text-[11px] tracking-[.22em] font-bold">Nossa essência</span>
+          <h2 className="text-[#193b2b] mt-3 font-semibold text-[34px] md:text-[46px] tracking-tight leading-tight">Nossos pilares</h2>
+          <p className="mt-4 text-[#617468] leading-relaxed text-base">Princípios que orientam nossa atuação e a relação que construímos com cada cliente.</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
+          {pillars.map(({ icon: Icon, title, description }, index) => (
+            <article key={title} className="group relative bg-white border border-[#dce6de] px-6 pt-9 pb-9 md:px-6 md:pt-10 md:pb-10 min-h-[275px] hover:border-[#8caf94] hover:shadow-[0_18px_36px_rgba(17,57,34,.08)] transition-all duration-300">
+              <div className="flex items-start justify-between mb-8">
+                <span className="w-[62px] h-[62px] flex items-center justify-center bg-[#eef5f0] border border-[#e0ebe2]">
+                  <Icon className="w-8 h-8 text-[#1C5F1F]" strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <span className="text-[#b2c5b6] font-semibold text-[11px] tracking-widest">0{index+1}</span>
+              </div>
+              <div className="w-8 h-[2px] bg-[#1C5F1F] mb-5" aria-hidden="true" />
+              <h3 className="text-[#193b2b] font-bold uppercase tracking-[.02em] text-[14px] leading-[1.45] min-h-[42px]">{title}</h3>
+              <p className="text-[#687a6d] mt-3 text-[13px] leading-[1.75]">{description}</p>
             </article>
           ))}
         </div>
