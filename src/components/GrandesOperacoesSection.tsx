@@ -3,26 +3,26 @@ import { Link } from "react-router-dom"
 
 const segments = [
   {
-    title: "Mobilidade ferroviária",
-    subtitle: "Recolhimento de valores em operações ferroviárias",
+    title: "Trens Urbanos",
+    subtitle: "Coleta e atendimento em operações ferroviárias.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960",
     fallback: "/assets/carroussel/corporativo.jpg",
   },
   {
-    title: "Transporte urbano",
-    subtitle: "Soluções para sistemas de transporte coletivo",
+    title: "BRT",
+    subtitle: "Atendimento especializado ao transporte urbano.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960",
     fallback: "/assets/carroussel/corporativo.jpg",
   },
   {
-    title: "Redes comerciais",
-    subtitle: "Atendimento a estabelecimentos e redes de varejo",
+    title: "Redes Comerciais",
+    subtitle: "Atendimento a mercados, padarias e lojas.",
     image: "/assets/carroussel/supermercado.jpg",
     fallback: "/assets/carroussel/varejo.jpg",
   },
   {
-    title: "Postos de combustíveis",
-    subtitle: "Coletas planejadas para o segmento",
+    title: "Postos de Combustíveis",
+    subtitle: "Coletas planejadas com segurança e pontualidade.",
     image: "/assets/carroussel/rede_combustivel.jpg",
     fallback: "/assets/carroussel/varejo.jpg",
   },
@@ -30,45 +30,48 @@ const segments = [
 
 export default function GrandesOperacoesSection() {
   return (
-    <section id="atuacao" className="bg-white py-20 md:py-28" aria-label="Onde atuamos">
+    <section id="atuacao" className="bg-white py-16 md:py-24" aria-label="Nossa atuação">
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-12">
-          <div className="max-w-[720px]">
-            <span className="uppercase tracking-[.21em] text-[#1C5F1F] text-[11px] font-bold">Nossa atuação</span>
-            <h2 className="mt-3 text-[#193b2b] text-[32px] md:text-[46px] font-semibold tracking-tight leading-[1.13]">
-              Soluções para diferentes operações.
+        <div className="flex items-start gap-4 mb-3">
+          <span className="w-3 h-9 md:h-11 skew-x-[-24deg] bg-[#1C5F1F] mt-1 shrink-0" aria-hidden="true" />
+          <div>
+            <h2 className="text-[#132a1b] text-[32px] md:text-[46px] font-extrabold uppercase tracking-tight leading-[1.1]">
+              Nossa Atuação
             </h2>
-            <p className="mt-4 max-w-[630px] text-[#68786d] text-base leading-relaxed">
-              A ZKX une planejamento e atendimento próximo para transportar valores em diferentes segmentos no Rio de Janeiro.
+            <p className="text-[#58685e] text-base md:text-lg leading-relaxed mt-3">
+              Soluções para diferentes operações.
             </p>
           </div>
-          <Link to="/solucoes" className="inline-flex items-center gap-2 text-[#1C5F1F] text-sm font-semibold hover:underline shrink-0">
-            Conheça nossas soluções <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
         </div>
+        <div className="w-20 h-[3px] bg-[#1C5F1F] ml-10 mb-10 md:mb-12" aria-hidden="true" />
 
-        <div className="grid md:grid-cols-2 gap-5 md:gap-7">
-          {segments.map((item, index) => (
-            <article key={item.title} className="group">
-              <div className="relative overflow-hidden bg-[#e1e8e2] h-[240px] sm:h-[285px] lg:h-[315px]">
-                <img src={item.image} alt={`Fotografia ilustrativa do segmento: ${item.title}`}
+        <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+          {segments.map(item => (
+            <article key={item.title} className="group bg-[#f7f9f7] rounded-xl overflow-hidden border border-[#edf0ed]">
+              <div className="bg-[#d9e5da] overflow-hidden h-[240px] sm:h-[285px] md:h-[305px]">
+                <img src={item.image}
+                  alt={`Imagem ilustrativa do segmento: ${item.title}`}
                   loading="lazy"
-                  onError={(e)=>{ if (!e.currentTarget.src.endsWith(item.fallback)) { e.currentTarget.onerror=null; e.currentTarget.src=item.fallback } }}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#11271c]/55 to-transparent pointer-events-none" />
-                <span className="absolute bottom-5 left-6 text-white text-[11px] font-semibold tracking-[.17em]">{String(index+1).padStart(2,"0")} / ZKX</span>
+                  onError={(event) => { if (!event.currentTarget.src.endsWith(item.fallback)) { event.currentTarget.onerror=null; event.currentTarget.src=item.fallback } }}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                />
               </div>
-              <div className="flex items-start justify-between gap-3 pt-5">
-                <div>
-                  <h3 className="text-[#1a3828] font-semibold text-xl md:text-[24px] tracking-tight">{item.title}</h3>
-                  <p className="mt-1.5 text-[#66766c] text-sm leading-relaxed">{item.subtitle}</p>
+              <div className="relative bg-[#f8faf8] px-6 py-4 md:py-5">
+                <div className="border-l-[3px] border-[#1C5F1F] pl-4">
+                  <h3 className="font-extrabold text-[#1b3321] text-lg md:text-xl leading-tight">{item.title}</h3>
+                  <p className="mt-1 text-[#606f64] text-sm leading-relaxed">{item.subtitle}</p>
                 </div>
-                <ArrowUpRight size={19} className="text-[#1C5F1F] shrink-0 mt-1" aria-hidden="true" />
               </div>
             </article>
           ))}
         </div>
-        <p className="text-[#87958a] text-xs mt-8">Imagens ilustrativas dos segmentos de atuação; não representam necessariamente coletas realizadas.</p>
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-8">
+          <p className="text-[#86938a] text-xs">Imagens ilustrativas dos segmentos atendidos.</p>
+          <Link to="/solucoes" className="inline-flex items-center gap-2 text-[#1C5F1F] text-sm font-semibold hover:underline">
+            Conheça nossas soluções <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   )
