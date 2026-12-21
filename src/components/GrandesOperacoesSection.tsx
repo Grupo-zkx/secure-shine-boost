@@ -1,75 +1,121 @@
-import { ArrowUpRight } from "lucide-react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
-const segments = [
-  {
-    title: "Trens Urbanos",
-    subtitle: "Coleta e atendimento em operações ferroviárias.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960",
-    fallback: "/assets/carroussel/corporativo.jpg",
-  },
-  {
-    title: "BRT",
-    subtitle: "Atendimento especializado ao transporte urbano.",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960",
-    fallback: "/assets/carroussel/corporativo.jpg",
-  },
-  {
-    title: "Redes Comerciais",
-    subtitle: "Atendimento a mercados, padarias e lojas.",
-    image: "/assets/carroussel/supermercado.jpg",
-    fallback: "/assets/carroussel/varejo.jpg",
-  },
-  {
-    title: "Postos de Combustíveis",
-    subtitle: "Coletas planejadas com segurança e pontualidade.",
-    image: "/assets/carroussel/rede_combustivel.jpg",
-    fallback: "/assets/carroussel/varejo.jpg",
-  },
+/** Setores que podem demandar transporte de valores. Imagens representativas, não registros de contratos. */
+const sectors = [
+  { title: "Casas lotéricas", description: "Coletas ajustadas à rotina do setor lotérico.", image: "/assets/carroussel/loterica.jpg" },
+  { title: "Supermercados", description: "Recolhimento planejado para o varejo alimentar.", image: "/assets/carroussel/supermercado.jpg" },
+  { title: "Postos de combustíveis", description: "Transporte de numerário com programação de coletas.", image: "/assets/carroussel/rede_combustivel.jpg" },
+  { title: "Trens e ferrovias", description: "Operações de valores em sistemas ferroviários.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
+  { title: "BRT e transporte urbano", description: "Atendimento a operações de transporte coletivo.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960" },
+  { title: "Metrô", description: "Soluções para a rotina de estações e linhas metroviárias.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960" },
+  { title: "Farmácias e drogarias", description: "Coletas para lojas e redes do setor farmacêutico.", image: "/assets/carroussel/varejo.jpg" },
+  { title: "Lojas e redes comerciais", description: "Atendimento a unidades e redes com diferentes necessidades.", image: "/assets/carroussel/varejo.jpg" },
+  { title: "Padarias e comércio local", description: "Planejamento de recolhimentos conforme a rotina de cada negócio.", image: "/assets/carroussel/supermercado.jpg" },
 ]
 
 export default function GrandesOperacoesSection() {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  const visibleCards = () => {
+    if (typeof window === "undefined") return 3
+    return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1
+  }
+
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current
+    if (!track) return
+    const cards = track.querySelectorAll<HTMLElement>("[data-sector-card]")
+    const maxStart = Math.max(0, sectors.length - visibleCards())
+    const target = Math.max(0, Math.min(index, maxStart))
+    track.scrollTo({ left: cards[target]?.offsetLeft ?? 0, behavior: reducedMotion ? "instant" : "smooth" })
+    setActive(target)
+  }, [reducedMotion])
+
+  const next = useCallback(() => {
+    const maxStart = Math.max(0, sectors.length - visibleCards())
+    goTo(active >= maxStart ? 0 : active + 1)
+  }, [active, goTo])
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    setReducedMotion(motion.matches)
+    const onMotion = (event: MediaQueryListEvent) => setReducedMotion(event.matches)
+    motion.addEventListener("change", onMotion)
+    return () => motion.removeEventListener("change", onMotion)
+  }, [])
+
+  useEffect(() => {
+    if (paused || reducedMotion || typeof document === "undefined" || document.hidden) return
+    const timer = window.setInterval(next, 4500)
+    return () => window.clearInterval(timer)
+  }, [next, paused, reducedMotion])
+
+  useEffect(() => {
+    const onResize = () => goTo(Math.min(active, sectors.length - visibleCards()))
+    window.addEventListener("resize", onResize)
+    return () => window.removeEventListener("resize", onResize)
+  }, [active, goTo])
+
   return (
     <section id="atuacao" className="bg-white py-16 md:py-24" aria-label="Nossa atuação">
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-        <div className="flex items-start gap-4 mb-3">
-          <span className="w-3 h-9 md:h-11 skew-x-[-24deg] bg-[#1C5F1F] mt-1 shrink-0" aria-hidden="true" />
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
           <div>
-            <h2 className="text-[#132a1b] text-[32px] md:text-[46px] font-extrabold uppercase tracking-tight leading-[1.1]">
-              Nossa Atuação
-            </h2>
-            <p className="text-[#58685e] text-base md:text-lg leading-relaxed mt-3">
-              Soluções para diferentes operações.
+            <span className="text-[#1C5F1F] text-[11px] font-bold tracking-[.22em] uppercase">Segmentos de atendimento</span>
+            <h2 className="text-[#173421] text-[32px] md:text-[46px] font-bold tracking-tight mt-3 leading-tight">Nossa atuação</h2>
+            <p className="text-[#617369] text-base md:text-lg mt-3 max-w-[650px]">
+              Do comércio à mobilidade urbana, soluções de transporte de valores para diferentes rotinas e necessidades.
             </p>
           </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Voltar setores" onClick={() => goTo(active <= 0 ? sectors.length - visibleCards() : active - 1)}
+              className="w-11 h-11 rounded-full border border-[#cbd8cd] flex items-center justify-center text-[#1C5F1F] hover:bg-[#edf5ed] transition-colors">
+              <ChevronLeft size={21} aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Próximos setores" onClick={next}
+              className="w-11 h-11 rounded-full border border-[#cbd8cd] flex items-center justify-center text-[#1C5F1F] hover:bg-[#edf5ed] transition-colors">
+              <ChevronRight size={21} aria-hidden="true" />
+            </button>
+          </div>
         </div>
-        <div className="w-20 h-[3px] bg-[#1C5F1F] ml-10 mb-10 md:mb-12" aria-hidden="true" />
 
-        <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-          {segments.map(item => (
-            <article key={item.title} className="group bg-[#f7f9f7] rounded-xl overflow-hidden border border-[#edf0ed]">
-              <div className="bg-[#d9e5da] overflow-hidden h-[240px] sm:h-[285px] md:h-[305px]">
-                <img src={item.image}
-                  alt={`Imagem ilustrativa do segmento: ${item.title}`}
-                  loading="lazy"
-                  onError={(event) => { if (!event.currentTarget.src.endsWith(item.fallback)) { event.currentTarget.onerror=null; event.currentTarget.src=item.fallback } }}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
-                />
-              </div>
-              <div className="relative bg-[#f8faf8] px-6 py-4 md:py-5">
-                <div className="border-l-[3px] border-[#1C5F1F] pl-4">
-                  <h3 className="font-extrabold text-[#1b3321] text-lg md:text-xl leading-tight">{item.title}</h3>
-                  <p className="mt-1 text-[#606f64] text-sm leading-relaxed">{item.subtitle}</p>
+        <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setPaused(false) }}>
+          <div ref={trackRef} className="flex overflow-x-auto gap-4 md:gap-5 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            role="region" aria-roledescription="carrossel" aria-label="Setores atendidos pela ZKX">
+            {sectors.map((sector) => (
+              <article key={sector.title} data-sector-card
+                className="snap-start shrink-0 w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2.5rem)/3)] overflow-hidden rounded-lg border border-[#e2e9e3] bg-[#f8faf8]">
+                <div className="h-[225px] sm:h-[245px] md:h-[265px] overflow-hidden bg-[#e2eae3]">
+                  <img src={sector.image} alt={`Imagem ilustrativa: ${sector.title}`} loading="lazy"
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/assets/carroussel/corporativo.jpg" }}
+                    className="h-full w-full object-cover" />
                 </div>
-              </div>
-            </article>
-          ))}
+                <div className="p-5 md:p-6 min-h-[134px]">
+                  <div className="w-8 h-[3px] bg-[#1C5F1F] mb-3" aria-hidden="true" />
+                  <h3 className="text-[#1b3825] text-lg font-bold">{sector.title}</h3>
+                  <p className="mt-2 text-[#627266] leading-relaxed text-sm">{sector.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="flex items-center justify-center gap-2 mt-7" aria-label="Navegar pelos setores">
+            {sectors.map((sector, index) => (
+              <button key={sector.title} type="button" onClick={() => goTo(index)}
+                aria-label={`Mostrar setor ${sector.title}`} aria-current={active === index ? "true" : undefined}
+                className={`h-2 rounded-full transition-all ${index === active ? "w-7 bg-[#1C5F1F]" : "w-2 bg-[#bccfc0] hover:bg-[#7da287]"}`} />
+            ))}
+          </div>
         </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-8">
-          <p className="text-[#86938a] text-xs">Imagens ilustrativas dos segmentos atendidos.</p>
-          <Link to="/solucoes" className="inline-flex items-center gap-2 text-[#1C5F1F] text-sm font-semibold hover:underline">
-            Conheça nossas soluções <ArrowUpRight size={17} aria-hidden="true" />
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mt-8">
+          <span className="text-[#829087] text-xs">Imagens ilustrativas dos segmentos. A disponibilidade de atendimento depende da operação.</span>
+          <Link to="/solucoes" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm hover:underline">
+            Conheça nossas soluções <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </div>
