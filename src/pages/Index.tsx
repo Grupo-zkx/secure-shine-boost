@@ -27,8 +27,8 @@ const Index = () => {
       <main className="w-full flex flex-col">
         <HeroSection />
         <AboutSection />
-        <LotericasSection />
         <GrandesOperacoesSection />
+        <LotericasSection />
         <ContactSection />
       </main>
     </div>
