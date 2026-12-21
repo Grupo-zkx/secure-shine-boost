@@ -61,26 +61,28 @@ export default function AboutSection() {
       </div>
     </section>
 
-    <section id="pilares" className="relative bg-[#f5f8f5] py-20 md:py-28 overflow-hidden" aria-label="Nossos pilares">
-      <div className="absolute top-0 inset-x-0 h-px bg-[#dfe7df]" aria-hidden="true" />
-      <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
-        <div className="max-w-[640px] mx-auto text-center mb-12 md:mb-16">
-          <span className="uppercase text-[#1C5F1F] text-[11px] tracking-[.22em] font-bold">Nossa essência</span>
-          <h2 className="text-[#193b2b] mt-3 font-semibold text-[34px] md:text-[46px] tracking-tight leading-tight">Nossos pilares</h2>
-          <p className="mt-4 text-[#617468] leading-relaxed text-base">Princípios que orientam nossa atuação e a relação que construímos com cada cliente.</p>
+    <section id="pilares" className="relative overflow-hidden bg-[#eef5ee] py-16 md:py-24" aria-label="Nossos pilares">
+      <div className="absolute top-0 right-0 w-20 md:w-36 h-28 bg-[#1C5F1F] opacity-90 [clip-path:polygon(73%_0,100%_0,45%_100%,18%_100%)]" aria-hidden="true" />
+      <div className="container max-w-[1240px] mx-auto px-5 md:px-9 relative">
+        <div className="max-w-[780px] mb-10 md:mb-14">
+          <div className="flex items-center gap-4">
+            <span className="w-3 h-9 md:h-11 skew-x-[-24deg] bg-[#1C5F1F] shrink-0" aria-hidden="true" />
+            <h2 className="text-[#142c1c] text-[32px] md:text-[46px] font-extrabold uppercase tracking-tight leading-tight">Nossos Pilares</h2>
+          </div>
+          <div className="w-20 h-[3px] bg-[#1C5F1F] mt-4 ml-10" aria-hidden="true" />
+          <p className="mt-4 ml-0 md:ml-10 text-[#55685c] leading-relaxed text-base md:text-lg">
+            Princípios que orientam nossa operação e fortalecem a segurança, a eficiência e a confiança em cada atendimento.
+          </p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-2.5">
           {pillars.map(({ icon: Icon, title, description }, index) => (
-            <article key={title} className="group relative bg-white border border-[#dce6de] px-6 pt-9 pb-9 md:px-6 md:pt-10 md:pb-10 min-h-[275px] hover:border-[#8caf94] hover:shadow-[0_18px_36px_rgba(17,57,34,.08)] transition-all duration-300">
-              <div className="flex items-start justify-between mb-8">
-                <span className="w-[62px] h-[62px] flex items-center justify-center bg-[#eef5f0] border border-[#e0ebe2]">
-                  <Icon className="w-8 h-8 text-[#1C5F1F]" strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <span className="text-[#b2c5b6] font-semibold text-[11px] tracking-widest">0{index+1}</span>
-              </div>
-              <div className="w-8 h-[2px] bg-[#1C5F1F] mb-5" aria-hidden="true" />
-              <h3 className="text-[#193b2b] font-bold uppercase tracking-[.02em] text-[14px] leading-[1.45] min-h-[42px]">{title}</h3>
-              <p className="text-[#687a6d] mt-3 text-[13px] leading-[1.75]">{description}</p>
+            <article key={title} className="flex flex-col bg-white border border-[#d4e1d4] rounded-2xl shadow-[0_5px_12px_rgba(13,56,24,.06)] hover:shadow-[0_15px_28px_rgba(13,56,24,.12)] transition-shadow px-5 lg:px-5 py-7 md:py-8 min-h-[295px]">
+              <span className="text-[#1C5F1F] font-extrabold text-[21px] tracking-tight">0{index + 1}</span>
+              <Icon className="mt-7 mb-6 w-12 h-12 text-[#1C5F1F]" strokeWidth={1.9} aria-hidden="true" />
+              <h3 className="text-[#173a22] font-extrabold uppercase text-[14px] lg:text-[15px] leading-[1.3] min-h-[42px]">{title}</h3>
+              <span className="w-9 h-[2px] bg-[#3e8b34] my-3.5" aria-hidden="true" />
+              <p className="text-[#596b5f] text-[13px] leading-[1.55]">{description}</p>
             </article>
           ))}
         </div>
