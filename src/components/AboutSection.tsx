@@ -1,4 +1,4 @@
-import { ArrowUpRight, Handshake, Truck, Lightbulb, LockKeyhole, Trophy } from "lucide-react"
+import { ArrowUpRight, Handshake, Truck, Lightbulb, LockKeyhole, Trophy, MapPin } from "lucide-react"
 import { Link } from "react-router-dom"
 
 /** A trajetória do fundador é anterior à constituição da transportadora, em 2025. */
@@ -76,6 +76,36 @@ export default function AboutSection() {
         <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-9 hover:underline">
           Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true"/>
         </Link>
+      </div>
+    </section>
+
+    <section id="bases" className="bg-[#f7faf7] border-y border-[#e2eae3] py-14 md:py-20" aria-label="Nossas bases operacionais">
+      <div className="container max-w-[1230px] mx-auto px-5 md:px-9">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-9 md:mb-11">
+          <div className="max-w-[750px]">
+            <span className="uppercase text-[#1C5F1F] text-[11px] tracking-[.21em] font-bold">Nossa estrutura</span>
+            <h2 className="text-[#193727] text-[30px] md:text-[39px] font-semibold tracking-tight leading-tight mt-3">Presença estratégica no estado do Rio de Janeiro.</h2>
+          </div>
+          <p className="text-[#617266] text-sm md:text-base md:max-w-[295px] leading-relaxed">Bases que apoiam a organização das nossas operações e a proximidade com os clientes.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-[#ccd9ce]">
+          {[
+            { place: "Rio de Janeiro", detail: "Capital · Bonsucesso" },
+            { place: "Região dos Lagos", detail: "São Pedro da Aldeia" },
+            { place: "Volta Redonda", detail: "Sul Fluminense" },
+          ].map((base, index) => (
+            <div key={base.place} className={`flex items-start gap-4 py-7 md:py-8 ${index > 0 ? "border-t md:border-t-0 md:border-l border-[#dce6de] md:pl-7" : ""}`}>
+              <span className="w-11 h-11 flex items-center justify-center bg-[#e4eee6] text-[#1C5F1F] shrink-0 rounded-sm">
+                <MapPin size={22} strokeWidth={1.7} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-[#1c3c2b] font-semibold text-lg md:text-xl">{base.place}</h3>
+                <p className="text-[#66766a] mt-1 text-sm">{base.detail}</p>
+                <span className="text-[#1C5F1F] text-[10px] tracking-[.14em] uppercase font-bold mt-3 block">Base ZKX</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
