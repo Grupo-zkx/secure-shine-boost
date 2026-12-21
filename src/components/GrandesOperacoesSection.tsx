@@ -1,71 +1,39 @@
-import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
+import { ArrowUpRight } from "lucide-react"
 
-const areas = [
-  {
-    title: "Trens",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960",
-    span: "md:col-span-2",
-  },
-  {
-    title: "BRT",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960",
-    span: "",
-  },
-  {
-    title: "Metrô",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960",
-    span: "",
-  },
-  {
-    title: "Grandes redes",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lojas_Americanas_-_BarraShopping.jpg?width=960",
-    span: "",
-  },
-  {
-    title: "Postos de combustíveis",
-    image: "/assets/carroussel/rede_combustivel.jpg",
-    span: "",
-  },
-  {
-    title: "Mercados",
-    image: "/assets/carroussel/supermercado.jpg",
-    span: "md:col-span-2",
-  },
+const segments = [
+  {title:"Mobilidade ferroviária",image:"https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960"},
+  {title:"Transporte urbano",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rio_01_2013_TransOeste_5824.JPG?width=960"},
+  {title:"Redes comerciais",image:"/assets/carroussel/supermercado.jpg"},
+  {title:"Postos de combustíveis",image:"/assets/carroussel/rede_combustivel.jpg"},
 ]
 
-export default function GrandesOperacoesSection() {
+export default function GrandesOperacoesSection(){
   return (
-    <section id="atuacao" className="bg-[#f5f7f5] py-20 md:py-28">
-      <div className="container mx-auto max-w-[1240px] px-5 md:px-9">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-11 md:mb-14">
-          <div className="max-w-[750px]">
-            <span className="uppercase tracking-[.2em] text-[#1C5F1F] text-[11px] font-semibold">Onde atuamos</span>
-            <h2 className="text-[#152c25] text-3xl md:text-[43px] font-semibold tracking-tight leading-[1.14] mt-3">
-              Presença em operações de diferentes dimensões.
-            </h2>
-            <p className="mt-5 text-[#66736b] text-base leading-relaxed max-w-[610px]">
-              Do comércio à mobilidade urbana, a ZKX atende diferentes rotinas de recolhimento de valores no Rio de Janeiro.
-            </p>
+    <section id="atuacao" className="bg-[#f5f7f5] py-16 md:py-24">
+      <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
+        <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-10">
+          <div>
+            <span className="text-[#1C5F1F] text-[11px] uppercase tracking-[.2em] font-semibold">Onde atuamos</span>
+            <h2 className="mt-3 text-[#182e25] text-3xl md:text-[42px] font-semibold leading-tight tracking-tight">Experiência em diferentes segmentos.</h2>
           </div>
-          <Link to="/proposta" className="text-[#1C5F1F] font-semibold text-sm inline-flex items-center gap-2 shrink-0 hover:underline">
-            Fale com nosso comercial <ArrowUpRight size={17} aria-hidden="true" />
+          <Link to="/solucoes" className="inline-flex gap-2 items-center text-sm text-[#1C5F1F] hover:underline font-semibold">
+            Conheça nossas soluções <ArrowUpRight size={17} aria-hidden="true"/>
           </Link>
         </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-[6px] md:gap-2">
-          {areas.map((area) => (
-            <div key={area.title} className={`group relative overflow-hidden h-[155px] sm:h-[210px] md:h-[255px] ${area.span} bg-[#dce6df]`}>
-              <img src={area.image} alt={`Fotografia ilustrativa: ${area.title}`}
-                loading="lazy"
-                onError={(e) => { if (!e.currentTarget.src.endsWith("/assets/carroussel/varejo.jpg")) e.currentTarget.src="/assets/carroussel/varejo.jpg" }}
-                className="w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-700" />
-              <div className="absolute inset-x-0 bottom-0 pt-10 pb-4 px-4 md:px-5 bg-gradient-to-t from-[#102620]/85 to-transparent">
-                <span className="text-white font-semibold text-sm sm:text-lg">{area.title}</span>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+          {segments.map(item=>(
+            <div key={item.title} className="relative overflow-hidden group bg-[#dce6df]">
+              <img src={item.image} alt={`Imagem ilustrativa do segmento ${item.title}`} loading="lazy"
+                onError={(e)=>{e.currentTarget.onerror=null;e.currentTarget.src="/assets/carroussel/corporativo.jpg"}}
+                className="w-full h-[190px] md:h-[265px] object-cover transition-transform duration-700 group-hover:scale-[1.035]"/>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b2116]/80 to-transparent pt-12 px-4 pb-4">
+                <span className="text-white font-semibold text-sm sm:text-base">{item.title}</span>
               </div>
             </div>
           ))}
         </div>
+        <p className="mt-5 text-xs text-[#69786d]">Fotografias de referência dos segmentos atendidos.</p>
       </div>
     </section>
   )
