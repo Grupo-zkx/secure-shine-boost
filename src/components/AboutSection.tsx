@@ -3,11 +3,27 @@ import { Link } from "react-router-dom"
 
 /** A trajetória do fundador é anterior à constituição da transportadora, em 2025. */
 const milestones = [
-  { label: "A ORIGEM", title: "Experiência no setor bancário", text: "A trajetória empresarial começa com o conhecimento do sistema financeiro e das necessidades de quem movimenta valores." },
-  { label: "O CONHECIMENTO", title: "Mais de 33 casas lotéricas", text: "A atuação à frente de uma ampla rede de lotéricas no Rio de Janeiro trouxe uma visão prática das rotinas, dos desafios e da importância de cada coleta." },
-  { label: "UM NOVO CAPÍTULO", title: "Nasce a ZKX, em 2025", text: "A experiência de quem conhece o cliente por dentro se transforma em uma transportadora de valores com estrutura, planejamento e atendimento próximo." },
+  {
+    label: "AS ORIGENS",
+    title: "Uma trajetória que começou no setor bancário",
+    text: "Foi no mercado financeiro que nosso fundador desenvolveu a visão de responsabilidade, organização e compromisso que marcaria sua atuação empresarial.",
+  },
+  {
+    label: "REFERÊNCIA NO MERCADO LOTÉRICO",
+    title: "Mais de 33 casas lotéricas administradas",
+    text: "Com trabalho e visão estratégica, consolidou sua atuação no setor lotérico, chegando à gestão de mais de 33 unidades no Rio de Janeiro. Recebeu duas condecorações da Caixa Econômica Federal, com reconhecimento como maior empresário lotérico do Brasil.",
+  },
+  {
+    label: "EXPANSÃO E DIVERSIFICAÇÃO",
+    title: "Experiência em diferentes segmentos",
+    text: "Ao longo de mais de 20 anos, ampliou seus negócios para farmácias, construção civil, incorporação imobiliária e serviços, construindo uma trajetória marcada por credibilidade, qualidade e capacidade de inovação.",
+  },
+  {
+    label: "2025 · UM NOVO CAPÍTULO",
+    title: "O nascimento da ZKX Transporte de Valores",
+    text: "Da experiência de quem conhece as necessidades dos empresários e da percepção de uma oportunidade no mercado fluminense nasceu a ZKX Transporte de Valores e Segurança, com foco em eficiência, confiabilidade, tecnologia e atendimento próximo.",
+  },
 ]
-
 
 const pillars = [
   { icon: Handshake, title: "COMPROMISSO COM O CLIENTE", description: "Atendimento próximo, transparente e atento às necessidades de cada operação." },
@@ -24,19 +40,19 @@ export default function AboutSection() {
       <div className="container max-w-[1240px] mx-auto px-5 md:px-9">
         <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-20">
           <div className="lg:sticky lg:top-28 self-start">
-            <span className="uppercase text-[#1C5F1F] tracking-[.2em] text-[11px] font-semibold">Nossa trajetória</span>
-            <h2 className="text-[#142b20] text-[36px] sm:text-[45px] lg:text-[54px] tracking-tight leading-[1.08] font-semibold mt-5">
-              A ZKX nasceu de quem conhece o valor da confiança.
+            <span className="uppercase text-[#1C5F1F] tracking-[.2em] text-[11px] font-semibold">Sobre o Grupo ZKX</span>
+            <h2 className="text-[#142b20] text-[34px] sm:text-[44px] lg:text-[49px] tracking-tight leading-[1.1] font-semibold mt-5">
+              Uma história de empreendedorismo que deu origem a uma nova forma de atender.
             </h2>
-            <div className="w-14 h-[2px] bg-[#1C5F1F] mt-8" aria-hidden="true" />
-            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-7">
-              Antes de transportar valores, aprendemos a entender a realidade de quem depende deles todos os dias.
+            <div className="w-14 h-[2px] bg-[#1C5F1F] mt-7" aria-hidden="true" />
+            <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-6">
+              Com mais de <strong className="text-[#203a29] font-semibold">20 anos de experiência empresarial</strong> em loterias, farmácias, construção civil e serviços, o Grupo ZKX construiu sua história com visão empreendedora, credibilidade e compromisso com a excelência.
             </p>
             <p className="text-[#52645a] text-base md:text-lg leading-[1.85] mt-4">
-              Esse conhecimento é a origem da ZKX: uma empresa fundada em 2025, que combina experiência empresarial anterior com uma operação dedicada ao presente e ao futuro dos nossos clientes.
+              Dessa base nasce a <strong className="text-[#203a29] font-semibold">ZKX Transporte de Valores e Segurança</strong>, fundada em 2025 para unir conhecimento do cliente, estrutura operacional e inovação em um serviço essencial ao mercado do Rio de Janeiro.
             </p>
-            <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-8 hover:underline">
-              Conheça nossa forma de atender <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            <Link to="/proposta" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm mt-7 hover:underline">
+              Converse com nossa equipe <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -52,10 +68,10 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-24 border-y border-[#dce5dd] py-8 md:py-10 grid md:grid-cols-[1fr_2fr] gap-4 md:gap-8 items-center">
-          <span className="text-[#1C5F1F] text-[11px] font-semibold uppercase tracking-[.2em]">O que essa história significa para você?</span>
-          <p className="text-[#20392a] font-medium text-lg md:text-[24px] leading-relaxed tracking-tight">
-            Uma transportadora que entende a responsabilidade de cada recolhimento — e a importância de cada cliente.
+        <div className="mt-14 md:mt-20 bg-[#f4f8f4] border-l-[3px] border-[#1C5F1F] px-6 md:px-10 py-8 md:py-10 grid md:grid-cols-[1fr_2fr] gap-4 md:gap-8 items-center">
+          <span className="text-[#1C5F1F] text-[11px] font-semibold uppercase tracking-[.2em]">Experiência que faz a diferença</span>
+          <p className="text-[#20392a] font-medium text-lg md:text-[23px] leading-relaxed tracking-tight">
+            Conhecemos os desafios de quem movimenta valores porque nossa história começou do outro lado da operação: como empresários e clientes.
           </p>
         </div>
       </div>
