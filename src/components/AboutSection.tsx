@@ -92,7 +92,7 @@ export default function AboutSection() {
           {[
             { place: "Rio de Janeiro", detail: "Capital · Bonsucesso" },
             { place: "Região dos Lagos", detail: "São Pedro da Aldeia" },
-            { place: "Volta Redonda", detail: "Sul Fluminense" },
+            { place: "Sul Fluminense", detail: "Volta Redonda" },
           ].map((base, index) => (
             <div key={base.place} className={`flex items-start gap-4 py-7 md:py-8 ${index > 0 ? "border-t md:border-t-0 md:border-l border-[#dce6de] md:pl-7" : ""}`}>
               <span className="w-11 h-11 flex items-center justify-center bg-[#e4eee6] text-[#1C5F1F] shrink-0 rounded-sm">
