@@ -39,7 +39,7 @@ export default function AboutSection() {
     <section id="sobre" className="relative isolate overflow-hidden bg-white py-16 md:py-24" aria-label="Sobre o Grupo ZKX e nossa trajetória">
       {/* Marca d'água original da ZKX, centralizada e acima da história */}
       <img src="/assets/logo/grupo_zkx.svg" alt="" aria-hidden="true"
-        className="pointer-events-none select-none absolute left-1/2 top-[5%] md:top-[3%] -translate-x-1/2 z-0 w-[450px] sm:w-[620px] lg:w-[850px] max-w-none opacity-[0.13]" />
+        className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-[480px] sm:w-[680px] lg:w-[900px] max-w-none opacity-[0.10]" />
       <div className="container relative z-10 max-w-[1230px] mx-auto px-5 md:px-9">
         <div className="max-w-[1120px]">
           <span className="block uppercase text-[#1C5F1F] tracking-[.21em] text-[11px] font-bold">Sobre o Grupo ZKX</span>
