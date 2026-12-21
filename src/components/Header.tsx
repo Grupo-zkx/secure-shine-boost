@@ -65,18 +65,18 @@ export default function Header() {
         : "bg-white/95 backdrop-blur-xl border-b border-[#e4eae5] shadow-[0_5px_24px_rgba(14,44,25,.07)]"}`}
       aria-label="Cabeçalho principal"
     >
-      <nav className="container max-w-[1440px] mx-auto flex h-[82px] items-center justify-between gap-4 px-5 md:px-7 lg:px-9">
+      <nav className="container max-w-[1440px] mx-auto flex h-[70px] items-center justify-between gap-3 px-4 md:px-6 lg:px-7">
         <Link to="/" onClick={() => setMobileOpen(false)}
           className="shrink-0 flex items-center justify-center transition-colors"
           aria-label="ZKX — voltar ao início">
           <img src="/assets/logo/logo_zkx_horizontal.png" alt="ZKX Transporte de Valores e Segurança"
-            className="h-auto w-[190px] sm:w-[220px] lg:w-[260px] max-h-[42px] object-contain" />
+            className="h-auto w-[175px] sm:w-[205px] lg:w-[235px] max-h-[37px] object-contain" />
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-2 ml-auto">
+        <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-1 ml-auto">
           {nav.map(item => (
             <button key={item.label} type="button" onClick={() => navigateTo(item.href)}
-              className={`px-3 py-2 text-[13px] xl:text-sm uppercase tracking-[.065em] font-semibold transition-colors ${navColor}`}>
+              className={`px-2.5 py-1.5 text-[12px] xl:text-[13px] uppercase tracking-[.065em] font-semibold transition-colors ${navColor}`}>
               {item.label}
             </button>
           ))}
@@ -84,7 +84,7 @@ export default function Header() {
 
         <div className="hidden lg:flex items-center gap-2 xl:gap-3 ml-2">
           <a href="https://zkx.satmob.com.br" target="_blank" rel="noopener noreferrer"
-            className={`whitespace-nowrap px-4 py-2.5 border text-[11px] xl:text-xs font-semibold uppercase tracking-wide transition-colors ${floating
+            className={`whitespace-nowrap px-3.5 py-2 border text-[10px] xl:text-[11px] font-semibold uppercase tracking-wide transition-colors ${floating
               ? "bg-white text-[#1C5F1F] border-white hover:bg-[#e9f1eb]"
               : "bg-[#1C5F1F] text-white border-[#1C5F1F] hover:bg-[#164C19]"}`}>
             Área Cliente
@@ -92,7 +92,7 @@ export default function Header() {
           <div className="relative" onMouseEnter={() => setRestrictedOpen(true)} onMouseLeave={() => setRestrictedOpen(false)}>
             <button type="button" onClick={() => setRestrictedOpen(v => !v)}
               aria-expanded={restrictedOpen} aria-controls="restricted-links"
-              className={`flex items-center gap-1.5 whitespace-nowrap px-3 py-2.5 border text-[11px] xl:text-xs uppercase tracking-wide font-semibold transition-colors ${floating
+              className={`flex items-center gap-1.5 whitespace-nowrap px-3 py-2 border text-[10px] xl:text-[11px] uppercase tracking-wide font-semibold transition-colors ${floating
                 ? "text-white border-white/65 hover:bg-white/10"
                 : "text-[#1C5F1F] border-[#1C5F1F]/65 hover:bg-[#eef4ef]"}`}>
               Área Restrita <ChevronDown size={13} aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function Header() {
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-82px)] overflow-y-auto">
+        <div className="lg:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-70px)] overflow-y-auto">
           <div className="px-6 py-5 flex flex-col gap-1">
             {nav.map(item => <button key={item.label} type="button" onClick={() => navigateTo(item.href)}
               className="text-left py-3 border-b border-[#e6ece7] uppercase tracking-wide text-sm font-semibold">{item.label}</button>)}
