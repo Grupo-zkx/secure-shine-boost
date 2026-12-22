@@ -90,7 +90,7 @@ export default function AboutSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 border-t border-[#ccd9ce]">
           {[
-            { place: "Rio de Janeiro", detail: "Capital · Bonsucesso" },
+            { place: "Rio de Janeiro", detail: "Capital · Higienópolis" },
             { place: "Região dos Lagos", detail: "São Pedro da Aldeia" },
             { place: "Sul Fluminense", detail: "Volta Redonda" },
           ].map((base, index) => (
