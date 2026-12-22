@@ -4,12 +4,12 @@ import { Link } from "react-router-dom"
 
 /** Setores que podem demandar transporte de valores. Imagens representativas, não registros de contratos. */
 const sectors = [
-  { title: "Loteria Lote XV", description: "Casas lotéricas · Belford Roxo, RJ.", image: "/assets/carroussel/loterica.jpg" },
+  { title: "Casas lotéricas", description: "Coletas planejadas para a rotina do setor lotérico.", image: "/assets/carroussel/loterica.jpg" },
   { title: "Supermercados", description: "Recolhimento planejado para o varejo alimentar.", image: "/assets/carroussel/supermercado.jpg" },
   { title: "Postos de combustíveis", description: "Transporte de numerário com programação de coletas.", image: "/assets/carroussel/rede_combustivel.jpg" },
   { title: "Trens e ferrovias", description: "Operações de valores em sistemas ferroviários.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
   { title: "BRT e transporte urbano", description: "Atendimento a operações de transporte coletivo.", image: "https://transportes.prefeitura.rio/wp-content/uploads/sites/31/2025/03/WhatsApp-Image-2025-03-18-at-14.21.56.jpeg" },
-  { title: "Drogaria Galante", description: "Farmácias e drogarias · Belford Roxo, RJ.", image: "/assets/carroussel/farmacia.jpg" },
+  { title: "Farmácias e drogarias", description: "Atendimento a lojas e redes do setor farmacêutico.", image: "/assets/carroussel/farmacia.jpg" },
   { title: "Lojas e redes comerciais", description: "Atendimento a unidades e redes com diferentes necessidades.", image: "/assets/carroussel/varejo.jpg" },
   { title: "Padarias e comércio local", description: "Planejamento de recolhimentos conforme a rotina de cada negócio.", image: "/assets/carroussel/supermercado.jpg" },
 ]
