@@ -9,7 +9,6 @@ const sectors = [
   { title: "Postos de combustíveis", description: "Transporte de numerário com programação de coletas.", image: "/assets/carroussel/rede_combustivel.jpg" },
   { title: "Trens e ferrovias", description: "Operações de valores em sistemas ferroviários.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/SuperVia_Serie_3000_Fase_III_-_Central_do_Brasil_02.jpg?width=960" },
   { title: "BRT e transporte urbano", description: "Atendimento a operações de transporte coletivo.", image: "https://transportes.prefeitura.rio/wp-content/uploads/sites/31/2025/03/WhatsApp-Image-2025-03-18-at-14.21.56.jpeg" },
-  { title: "Metrô", description: "Soluções para a rotina de estações e linhas metroviárias.", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Metro_train_at_an_underground_platform%2C_Rio_de_Janeiro.jpg?width=960" },
   { title: "Farmácias e drogarias", description: "Coletas para lojas e redes do setor farmacêutico.", image: "/assets/carroussel/farmacia.jpg" },
   { title: "Lojas e redes comerciais", description: "Atendimento a unidades e redes com diferentes necessidades.", image: "/assets/carroussel/varejo.jpg" },
   { title: "Padarias e comércio local", description: "Planejamento de recolhimentos conforme a rotina de cada negócio.", image: "/assets/carroussel/supermercado.jpg" },
@@ -79,7 +78,7 @@ export default function GrandesOperacoesSection() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-9 gap-x-4">
               {[
                 {value:"1.000+",label:"Clientes atendidos"},
-                {value:"9",label:"Setores apresentados"},
+                {value:"8",label:"Setores apresentados"},
                 {value:"20+",label:"Anos de trajetória do fundador"},
                 {value:"RJ",label:"Atuação no Rio de Janeiro"},
               ].map((item,index)=>(
