@@ -9,11 +9,11 @@ export default function HeroSection() {
           src="/assets/hero-frota.jpg"
           alt="Frota de carros-fortes ZKX na sede da empresa"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-[center_47%]"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(5,25,23,.70) 0%,rgba(5,25,23,.48) 25%,rgba(5,25,23,.08) 60%,transparent 88%)" }} />
-        <div className="relative h-full w-full max-w-[1850px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-14 2xl:px-16 flex items-start pt-[112px] md:pt-[124px] xl:pt-[138px]">
-          <div className="max-w-[300px] sm:max-w-[335px] xl:max-w-[390px] pb-2">
+        <div className="relative h-full w-full max-w-none mx-auto px-4 sm:px-5 lg:px-6 xl:px-7 2xl:px-8 flex items-start pt-[110px] md:pt-[120px] xl:pt-[125px]">
+          <div className="max-w-[300px] sm:max-w-[320px] xl:max-w-[365px] pb-2">
             <span className="block text-white/85 font-semibold text-[9px] md:text-[10px] tracking-[.18em] uppercase">ZKX · Transporte de Valores</span>
             <div className="w-9 h-[2px] bg-[#6cad67] mt-3" aria-hidden="true" />
             <h1 className="mt-4 text-white font-semibold tracking-tight leading-[1.14] text-[28px] sm:text-[32px] xl:text-[39px]">Segurança para o seu negócio.</h1>
