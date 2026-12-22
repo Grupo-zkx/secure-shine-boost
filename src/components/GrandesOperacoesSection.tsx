@@ -138,8 +138,8 @@ export default function GrandesOperacoesSection() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mt-8">
-          <span className="text-[#829087] text-xs">Imagens ilustrativas dos segmentos. A disponibilidade de atendimento depende da operação.</span>
+        <div className="flex justify-end items-center mt-8">
+          
           <Link to="/solucoes" className="inline-flex items-center gap-2 text-[#1C5F1F] font-semibold text-sm hover:underline">
             Conheça nossas soluções <ArrowRight size={17} aria-hidden="true" />
           </Link>
