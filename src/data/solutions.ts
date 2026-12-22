@@ -50,7 +50,7 @@ export const solutions = [
     slug: "mobilidade-urbana",
     img: "/assets/carroussel/corporativo.jpg",
     title: "Mobilidade Urbana",
-    description: "Serviços de recolhimento de valores para operações ferroviárias, BRT e metrô no Rio de Janeiro.",
+    description: "Serviços de recolhimento de valores para operações ferroviárias e BRT no Rio de Janeiro.",
     features: [
       "Atendimento a sistemas de transporte",
       "Planejamento por pontos de coleta",
