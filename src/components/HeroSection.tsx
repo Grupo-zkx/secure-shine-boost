@@ -4,15 +4,16 @@ import { Link } from "react-router-dom"
 export default function HeroSection() {
   return (
     <section id="home" className="relative overflow-hidden bg-[#10291e]" aria-label="ZKX Transporte de Valores e Segurança">
-      <div className="relative h-[560px] sm:h-[590px] md:h-auto md:aspect-[1600/850]">
+      <div className="relative h-[560px] sm:h-[600px] md:h-auto md:aspect-[1600/940] xl:aspect-[1600/920] 2xl:aspect-auto 2xl:h-[min(84vh,900px)] 2xl:min-h-[620px] bg-[#10291e]">
+        <div className="absolute inset-0 bg-[url('/assets/hero-frota.jpg')] bg-center bg-cover opacity-35 blur-[28px] scale-105" aria-hidden="true" />
         <img
           src="/assets/hero-frota.jpg"
           alt="Frota de carros-fortes ZKX na sede da empresa"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-top"
+          className="absolute inset-0 w-full h-full object-cover object-top 2xl:object-contain 2xl:object-center"
         />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(5,25,23,.70) 0%,rgba(5,25,23,.48) 25%,rgba(5,25,23,.08) 60%,transparent 88%)" }} />
-        <div className="relative h-full container max-w-[1440px] mx-auto px-4 sm:px-6 md:px-7 flex items-start pt-[113px] md:pt-[122px]">
+        <div className="relative h-full container max-w-[1440px] mx-auto px-4 sm:px-6 md:px-7 2xl:px-10 flex items-start pt-[113px] md:pt-[122px] 2xl:pt-[148px]">
           <div className="max-w-[330px] md:max-w-[370px] pb-2 md:pb-7">
             <span className="block text-white/85 font-semibold text-[9px] md:text-[10px] tracking-[.18em] uppercase">ZKX · Transporte de Valores</span>
             <div className="w-9 h-[2px] bg-[#6cad67] mt-3" aria-hidden="true" />
