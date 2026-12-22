@@ -65,12 +65,12 @@ export default function Header() {
         : "bg-white/95 backdrop-blur-xl border-b border-[#e4eae5] shadow-[0_5px_24px_rgba(14,44,25,.07)]"}`}
       aria-label="Cabeçalho principal"
     >
-      <nav className="container max-w-[1600px] mx-auto flex h-[78px] items-center justify-between gap-3 px-4 md:px-6 xl:px-7 2xl:px-10">
+      <nav className="w-full max-w-[1920px] mx-auto flex h-[78px] md:h-[84px] items-center justify-between gap-3 px-4 md:px-6 xl:px-9 2xl:px-12">
         <Link to="/" onClick={() => setMobileOpen(false)}
           className="shrink-0 flex items-center justify-center transition-colors"
           aria-label="ZKX — voltar ao início">
           <img src="/assets/logo/logo_zkx_horizontal.png" alt="ZKX Transporte de Valores e Segurança"
-            className="block h-auto w-[230px] sm:w-[280px] xl:w-[315px] 2xl:w-[360px] max-w-full object-contain object-left" />
+            className="block h-auto w-[255px] sm:w-[310px] xl:w-[395px] 2xl:w-[460px] max-w-full object-contain object-left" />
         </Link>
 
         <div className="hidden xl:flex min-w-0 items-center justify-center gap-0 2xl:gap-1 ml-auto">
@@ -115,7 +115,7 @@ export default function Header() {
       </nav>
 
       {mobileOpen && (
-        <div className="xl:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-78px)] overflow-y-auto">
+        <div className="xl:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-84px)] overflow-y-auto">
           <div className="px-6 py-5 flex flex-col gap-1">
             {nav.map(item => <button key={item.label} type="button" onClick={() => navigateTo(item.href)}
               className="text-left py-3 border-b border-[#e6ece7] uppercase tracking-wide text-sm font-semibold">{item.label}</button>)}
