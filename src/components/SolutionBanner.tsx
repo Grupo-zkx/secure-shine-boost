@@ -1,7 +1,7 @@
 import { motion } from "framer-motion"
 import { heroTagline } from "@/data/hero"
 
-const VERDE = "#237E45"
+const VERDE = "#1C5F1F"
 
 /**
  * SolutionBanner - Banner institucional da página Soluções.
