@@ -65,15 +65,15 @@ export default function Header() {
         : "bg-white/95 backdrop-blur-xl border-b border-[#e4eae5] shadow-[0_5px_24px_rgba(14,44,25,.07)]"}`}
       aria-label="Cabeçalho principal"
     >
-      <nav className="container max-w-[1440px] mx-auto flex h-[70px] items-center justify-between gap-3 px-4 md:px-6 lg:px-7">
+      <nav className="container max-w-[1600px] mx-auto flex h-[70px] items-center justify-between gap-3 px-4 md:px-6 xl:px-7 2xl:px-10">
         <Link to="/" onClick={() => setMobileOpen(false)}
           className="shrink-0 flex items-center justify-center transition-colors"
           aria-label="ZKX — voltar ao início">
           <img src="/assets/logo/logo_zkx_horizontal.png" alt="ZKX Transporte de Valores e Segurança"
-            className="h-auto w-[195px] sm:w-[225px] lg:w-[255px] xl:w-[290px] max-h-[45px] object-contain" />
+            className="h-auto w-[195px] sm:w-[225px] xl:w-[245px] 2xl:w-[290px] max-h-[45px] object-contain" />
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-0 xl:gap-1 ml-auto">
+        <div className="hidden xl:flex min-w-0 items-center justify-center gap-0 2xl:gap-1 ml-auto">
           {nav.map(item => (
             <button key={item.label} type="button" onClick={() => navigateTo(item.href)}
               className={`px-2.5 py-1.5 text-[12px] xl:text-[13px] uppercase tracking-[.065em] font-semibold transition-colors ${navColor}`}>
@@ -82,7 +82,7 @@ export default function Header() {
           ))}
         </div>
 
-        <div className="hidden lg:flex items-center gap-2 xl:gap-3 ml-2">
+        <div className="hidden xl:flex items-center gap-2 2xl:gap-3 ml-2">
           <a href="https://zkx.satmob.com.br" target="_blank" rel="noopener noreferrer"
             className={`whitespace-nowrap px-3.5 py-2 border text-[10px] xl:text-[11px] font-semibold uppercase tracking-wide transition-colors ${floating
               ? "bg-white text-[#1C5F1F] border-white hover:bg-[#e9f1eb]"
@@ -108,14 +108,14 @@ export default function Header() {
           </div>
         </div>
 
-        <button type="button" className={`lg:hidden flex items-center justify-center w-10 h-10 transition-colors ${floating ? "text-white" : "text-[#1C5F1F]"}`}
+        <button type="button" className={`xl:hidden flex items-center justify-center w-10 h-10 transition-colors ${floating ? "text-white" : "text-[#1C5F1F]"}`}
           onClick={() => setMobileOpen(v => !v)} aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={mobileOpen}>
           {mobileOpen ? <X size={27} /> : <Menu size={27} />}
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-70px)] overflow-y-auto">
+        <div className="xl:hidden bg-white text-[#1C5F1F] border-t border-[#e0e9e2] shadow-lg max-h-[calc(100vh-70px)] overflow-y-auto">
           <div className="px-6 py-5 flex flex-col gap-1">
             {nav.map(item => <button key={item.label} type="button" onClick={() => navigateTo(item.href)}
               className="text-left py-3 border-b border-[#e6ece7] uppercase tracking-wide text-sm font-semibold">{item.label}</button>)}
